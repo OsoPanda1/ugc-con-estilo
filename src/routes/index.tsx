@@ -5,6 +5,8 @@ import portrait from "@/assets/portrait.jpg.asset.json";
 import p1 from "@/assets/p1.jpg.asset.json";
 import p2 from "@/assets/p2.jpg.asset.json";
 import p3 from "@/assets/p3.jpg.asset.json";
+import { cms, DEFAULT_SETTINGS, type PortfolioMedia, type SiteSettings } from "@/lib/cms-client";
+import { ValeriaBrand } from "@/components/ValeriaBrand";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -21,7 +23,6 @@ export const Route = createFileRoute("/")({
 const WHATSAPP = "525633440621";
 const EMAIL = "valeriabtru@gmail.com";
 const INSTAGRAM = "https://www.instagram.com/valeriabtru_oficial/";
-const waLink = (message: string) => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(message);
 const nav = [["Portafolio", "#portafolio"], ["Servicios", "#servicios"], ["Marcas", "#marcas"], ["Tarifas", "#tarifas"], ["Contacto", "#contacto"]];
 const works = [
   { img: p1.url, niche: "Belleza", format: "Muestra visual", title: "Belleza en la vida real", note: "Rutinas, descubrimientos y experiencias contadas desde una perspectiva cercana." },
@@ -55,14 +56,31 @@ function TamvSignature({ compact = false }: { compact?: boolean }) {
 }
 
 function Index() {
+  const [cmsSettings, setCmsSettings] = useState<SiteSettings>(DEFAULT_SETTINGS);
+  const [cmsMedia, setCmsMedia] = useState<PortfolioMedia[]>([]);
   const [filter, setFilter] = useState("Todos");
-  const [activeWork, setActiveWork] = useState<(typeof works)[number] | null>(null);
+  const [activeWork, setActiveWork] = useState<{ img: string; niche: string; format: string; title: string; note: string; mediaType?: "image" | "video"; mediaUrl?: string } | null>(null);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [form, setForm] = useState({ name: "", brand: "", email: "", service: "Video UGC", date: "", details: "", reference: "" });
   const [submitted, setSubmitted] = useState(false);
-  const shown = filter === "Todos" ? works : works.filter((work) => work.niche === filter);
+  const dynamicWorks = cmsMedia.map((item) => ({ img: item.media_type === "image" ? item.media_url : (item.poster_url || ""), niche: item.category, format: item.media_type === "video" ? "Video UGC" : "Fotografía", title: item.title, note: item.description || "Contenido publicado por Valeria.", mediaType: item.media_type, mediaUrl: item.media_url }));
+  const allWorks = [...works, ...dynamicWorks];
+  const shown = filter === "Todos" ? allWorks : allWorks.filter((work) => work.niche === filter);
   const message = "Hola Valeria. Soy " + form.name + ", de " + form.brand + ". Mi correo es " + form.email + ". Me interesa: " + form.service + ". Fecha estimada: " + (form.date || "Por definir") + ". Detalles: " + (form.details || "Me gustaría conversar sobre la propuesta.") + ". Enlaces de referencia: " + (form.reference || "No compartidos");
   const ready = form.name.trim() && form.brand.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email);
+  useEffect(() => {
+    if (!cms) return;
+    let alive = true;
+    Promise.all([
+      cms.from("site_settings").select("value").eq("id", "main").maybeSingle(),
+      cms.from("site_media").select("*").eq("published", true).order("sort_order", { ascending: true }),
+    ]).then(([settingsResult, mediaResult]) => {
+      if (!alive) return;
+      if (settingsResult.data?.value) setCmsSettings({ ...DEFAULT_SETTINGS, ...settingsResult.data.value });
+      if (mediaResult.data) setCmsMedia(mediaResult.data as PortfolioMedia[]);
+    }).catch(() => { /* Keep the public site available if the optional CMS is unavailable. */ });
+    return () => { alive = false; };
+  }, []);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { setActiveWork(null); setMobileMenu(false); } };
     window.addEventListener("keydown", onKey);
@@ -70,9 +88,9 @@ function Index() {
   }, []);
 
   return <div className="site-shell">
-    <div className="announcement"><span>CREADORA UGC · ESTRATEGIA DE CONTENIDO · CDMX</span><a href="#contacto">Agenda una colaboración <ArrowUpRight size={13} /></a></div>
+    <div className="announcement"><span>{cmsSettings.announcement}</span><a href="#contacto">Agenda una colaboración <ArrowUpRight size={13} /></a></div>
     <header className="site-header">
-      <a className="wordmark" href="#inicio" aria-label="Valeria Bautista, inicio"><span className="wordmark__monogram">VB<span>✳</span></span><span><strong>VALERIA BAUTISTA</strong><small>UGC · CONTENT STRATEGY</small></span></a>
+      <ValeriaBrand />
       <nav className={"main-nav" + (mobileMenu ? " main-nav--open" : "")} aria-label="Navegación principal">{nav.map(([label, href]) => <a key={href} href={href} onClick={() => setMobileMenu(false)}>{label}</a>)}</nav>
       <a className="header-cta" href="#contacto">Hablemos <ArrowUpRight size={15} /></a>
       <button className="menu-toggle" aria-label={mobileMenu ? "Cerrar menú" : "Abrir menú"} aria-expanded={mobileMenu} onClick={() => setMobileMenu(!mobileMenu)}>{mobileMenu ? <X /> : <Menu />}</button>
@@ -82,8 +100,8 @@ function Index() {
       <section id="inicio" className="hero section-wrap">
         <div className="hero__copy">
           <div className="hero__pretitle"><span className="status-dot" /> CONTENIDO QUE SE SIENTE, MARCAS QUE SE RECUERDAN</div>
-          <h1>Tu marca merece<br />una historia <em>real.</em></h1>
-          <p className="hero__lead">Creo contenido UGC que transforma productos, lugares y experiencias en historias cercanas. Una mirada fresca para marcas que quieren conectar con personas, no solo aparecer en pantalla.</p>
+          <h1>Tu marca merece<br />una historia <em>que se siente.</em></h1>
+          <p className="hero__lead">Creo contenido UGC y narrativas visuales que acercan marcas a personas reales. Ideas frescas, estética cuidada y estrategia para convertir cada experiencia en una historia que merece compartirse.</p>
           <div className="hero__actions"><a className="button button--dark" href="#portafolio">Explorar portafolio <ArrowDownRight size={17} /></a><a className="text-link" href="#contacto">Cotizar una campaña <ArrowUpRight size={15} /></a></div>
           <div className="hero__meta"><span><b>✳</b> Belleza & lifestyle</span><span><b>✳</b> Restaurantes & lugares</span><span><b>✳</b> CDMX</span></div>
         </div>
@@ -100,10 +118,10 @@ function Index() {
       <section className="brand-strip" aria-label="Marcas y colaboraciones"><div className="brand-strip__intro"><span>01 — EXPERIENCIA</span><p>Marcas y espacios con los que he colaborado</p></div><div className="brand-strip__logos">{brands.slice(0, 5).map(([brand], i) => <span key={brand} className={"brand-word brand-word--" + i}>{brand}</span>)}</div></section>
 
       <section id="portafolio" className="portfolio section-wrap section-pad">
-        <div className="portfolio__top"><SectionHeading kicker="02 — EL TRABAJO" title={<>Ideas que detienen<br />el scroll <em>con intención.</em></>} copy="Una selección visual de formatos y universos creativos. Explora por categoría y abre cada pieza para verla con más detalle."/><div className="portfolio__aside"><span className="outline-number">03</span><p>Formatos nativos.<br />Experiencias memorables.</p></div></div>
-        <div className="filter-bar" role="group" aria-label="Filtrar portafolio">{["Todos", "Belleza", "Lifestyle", "Restaurantes"].map((item) => <button key={item} onClick={() => setFilter(item)} className={filter === item ? "filter-chip is-active" : "filter-chip"} aria-pressed={filter === item}>{item}<span>{item === "Todos" ? "03" : "01"}</span></button>)}</div>
-        <div className="work-grid">{shown.map((work, i) => <button className={"work-card work-card--" + i} key={work.title} onClick={() => setActiveWork(work)} aria-label={"Abrir muestra: " + work.title}><span className="work-card__image"><img src={work.img} alt={"Muestra visual de contenido UGC: " + work.niche} loading="lazy" /><span className="work-card__open"><ArrowUpRight size={21} /></span><span className="work-card__index">0{i + 1}</span></span><span className="work-card__meta"><span>{work.niche} <i>·</i> {work.format}</span><strong>{work.title}</strong><span className="work-card__view">Ver muestra <ArrowUpRight size={13} /></span></span></button>)}</div>
-        <p className="portfolio-note"><span>NOTA DE PORTAFOLIO</span> Los archivos visuales disponibles son imágenes estáticas; todavía no hay videos reproducibles integrados en el repositorio. Los resultados de campaña, métricas y derechos de uso se incorporarán únicamente cuando estén documentados y autorizados por la marca correspondiente.</p>
+        <div className="portfolio__top"><SectionHeading kicker="02 — EL TRABAJO" title={<>Ideas que detienen<br />el scroll <em>con intención.</em></>} copy="Una selección visual de formatos y universos creativos. Explora por categoría y abre cada pieza para verla con más detalle."/><div className="portfolio__aside"><span className="outline-number">{String(allWorks.length).padStart(2, "0")}</span><p>Formatos nativos.<br />Experiencias memorables.</p></div></div>
+        <div className="filter-bar" role="group" aria-label="Filtrar portafolio">{["Todos", ...Array.from(new Set(allWorks.map((work) => work.niche)))].map((item) => <button key={item} onClick={() => setFilter(item)} className={filter === item ? "filter-chip is-active" : "filter-chip"} aria-pressed={filter === item}>{item}<span>{item === "Todos" ? String(allWorks.length).padStart(2, "0") : String(allWorks.filter((work) => item === work.niche).length).padStart(2, "0")}</span></button>)}</div>
+        <div className="work-grid">{shown.map((work, i) => <button className={"work-card work-card--" + i} key={work.title} onClick={() => setActiveWork(work)} aria-label={"Abrir muestra: " + work.title}><span className="work-card__image"><img src={work.img || p1.url} alt={"Muestra visual de contenido UGC: " + work.niche} loading="lazy" />{work.mediaType === "video" && <span className="work-card__index">VIDEO</span>}<span className="work-card__open"><ArrowUpRight size={21} /></span><span className="work-card__index">0{i + 1}</span></span><span className="work-card__meta"><span>{work.niche} <i>·</i> {work.format}</span><strong>{work.title}</strong><span className="work-card__view">Ver muestra <ArrowUpRight size={13} /></span></span></button>)}</div>
+        <p className="portfolio-note"><span>PORTAFOLIO EN EVOLUCIÓN</span> Cada pieza se incorpora con contexto y cuidado. Los resultados de campaña, métricas y derechos de uso se publicarán únicamente cuando estén documentados y autorizados por la marca correspondiente.</p>
         <p className="section-tamv-credit">TECNOLOGÍA CREADA POR TAMV ONLINE NETWORK · ORGULLOSAMENTE REALMONTENSES</p>
       </section>
 
@@ -125,8 +143,8 @@ function Index() {
         <p className="section-tamv-credit">TECNOLOGÍA CREADA POR TAMV ONLINE NETWORK · ORGULLOSAMENTE REALMONTENSES</p>
       </section>
 
-      <section className="contact-section" id="contacto"><div className="section-wrap contact-layout"><div className="contact-copy"><Eyebrow>08 — HAGAMOS CRECER TU MARCA</Eyebrow><h2>Tu próxima campaña<br />puede empezar<br /><em>con una conversación.</em></h2><p>Cuéntame qué tienes en mente. Revisaremos los objetivos, el formato y los siguientes pasos para construir una propuesta adecuada para tu marca.</p><div className="contact-direct"><a href={"https://wa.me/" + WHATSAPP} target="_blank" rel="noreferrer"><MessageCircle size={17} /><span><small>WHATSAPP</small>+52 56 33 44 0621</span><ArrowUpRight size={16} /></a><a href={"mailto:" + EMAIL}><Mail size={17} /><span><small>CORREO</small>{EMAIL}</span><ArrowUpRight size={16} /></a><a href={INSTAGRAM} target="_blank" rel="noreferrer"><Instagram size={17} /><span><small>INSTAGRAM</small>@VALERIABTRU_OFICIAL</span><ArrowUpRight size={16} /></a></div></div>
-      <form className="brief-form" onSubmit={(event) => { event.preventDefault(); if (ready) { setSubmitted(true); window.open(waLink(message), "_blank", "noopener,noreferrer"); } }}><div className="brief-form__head"><span>BRIEF DE COLABORACIÓN</span><span>01 — 05</span></div><h3>Cuéntame sobre tu proyecto.</h3><p>Los campos marcados con * son obligatorios.</p>
+      <section className="contact-section" id="contacto"><div className="section-wrap contact-layout"><div className="contact-copy"><Eyebrow>08 — HAGAMOS CRECER TU MARCA</Eyebrow><h2>Tu próxima campaña<br />puede empezar<br /><em>con una conversación.</em></h2><p>Cuéntame qué tienes en mente. Revisaremos los objetivos, el formato y los siguientes pasos para construir una propuesta adecuada para tu marca.</p><div className="contact-direct"><a href={"https://wa.me/" + (cmsSettings.contact_whatsapp || WHATSAPP)} target="_blank" rel="noreferrer"><MessageCircle size={17} /><span><small>WHATSAPP</small>+{(cmsSettings.contact_whatsapp || WHATSAPP).replace(/^/, "")}</span><ArrowUpRight size={16} /></a><a href={"mailto:" + (cmsSettings.contact_email || EMAIL)}><Mail size={17} /><span><small>CORREO</small>{cmsSettings.contact_email || EMAIL}</span><ArrowUpRight size={16} /></a><a href={cmsSettings.instagram_url || INSTAGRAM} target="_blank" rel="noreferrer"><Instagram size={17} /><span><small>INSTAGRAM</small>@VALERIABTRU_OFICIAL</span><ArrowUpRight size={16} /></a></div></div>
+      <form className="brief-form" onSubmit={(event) => { event.preventDefault(); if (ready) { setSubmitted(true); window.open("https://wa.me/" + (cmsSettings.contact_whatsapp || WHATSAPP) + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer"); } }}><div className="brief-form__head"><span>BRIEF DE COLABORACIÓN</span><span>01 — 05</span></div><h3>Cuéntame sobre tu proyecto.</h3><p>Los campos marcados con * son obligatorios.</p>
         <label>Tu nombre *<input autoComplete="name" required value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} placeholder="Nombre y apellido" /></label>
         <label>Marca o agencia *<input autoComplete="organization" required value={form.brand} onChange={(event) => setForm({ ...form, brand: event.target.value })} placeholder="Nombre de tu marca" /></label>
         <label>Correo de contacto *<input type="email" autoComplete="email" required value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} placeholder="nombre@empresa.com" /></label>
@@ -141,8 +159,8 @@ function Index() {
       </div></section>
     </main>
 
-    <footer className="site-footer"><div className="site-footer__top"><a className="wordmark wordmark--footer" href="#inicio"><span className="wordmark__monogram">VB<span>✳</span></span><span><strong>VALERIA BAUTISTA</strong><small>UGC · CONTENT STRATEGY</small></span></a><p>Historias reales. Conexiones que importan.</p><a href="#inicio" className="back-top">VOLVER ARRIBA ↑</a></div><div className="site-footer__bottom"><span>© {new Date().getFullYear()} Valeria Bautista · Sitio web oficial</span><span className="tamv-credit">Desarrollado con cariño para la mejor Creadora UGC & Estratega de Contenido en CDMX de TAMV ONLINE NETWORK — Anubis Villaseñor, CEO Fundador TAMV ONLINE</span><a href={INSTAGRAM} target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={12} /></a></div><div className="site-footer__signature"><TamvSignature /><p>Tecnología creada por TAMV ONLINE NETWORK<br /><strong>Orgullosamente Realmontenses.</strong></p></div></footer>
+    <footer className="site-footer"><div className="site-footer__top"><ValeriaBrand footer /><p>Historias reales. Conexiones que importan.</p><a href="#inicio" className="back-top">VOLVER ARRIBA ↑</a></div><div className="site-footer__bottom"><span>© {new Date().getFullYear()} Valeria Bautista · Sitio web oficial</span><span className="tamv-credit">Desarrollado con cariño para la mejor Creadora UGC & Estratega de Contenido en CDMX de TAMV ONLINE NETWORK — Anubis Villaseñor, CEO Fundador TAMV ONLINE</span><a href={cmsSettings.instagram_url || INSTAGRAM} target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={12} /></a></div><div className="site-footer__signature"><TamvSignature /><p>Tecnología creada por TAMV ONLINE NETWORK<br /><strong>Orgullosamente Realmontenses.</strong></p></div></footer>
 
-    {activeWork && <div className="work-modal" role="dialog" aria-modal="true" aria-label={activeWork.title} onMouseDown={(event) => { if (event.target === event.currentTarget) setActiveWork(null); }}><button className="work-modal__close" onClick={() => setActiveWork(null)} aria-label="Cerrar muestra"><X /></button><div className="work-modal__content"><img src={activeWork.img} alt={"Muestra visual: " + activeWork.title} /><div><Eyebrow>{activeWork.niche} · {activeWork.format}</Eyebrow><h2>{activeWork.title}</h2><p>{activeWork.note}</p><p className="work-modal__disclaimer">Muestra visual de portafolio. El alcance, las condiciones de publicación y los derechos de uso se confirman en cada propuesta.</p><a className="button button--dark" href="#contacto" onClick={() => setActiveWork(null)}>Crear algo para mi marca <ArrowUpRight size={16} /></a></div></div></div>}
+    {activeWork && <div className="work-modal" role="dialog" aria-modal="true" aria-label={activeWork.title} onMouseDown={(event) => { if (event.target === event.currentTarget) setActiveWork(null); }}><button className="work-modal__close" onClick={() => setActiveWork(null)} aria-label="Cerrar muestra"><X /></button><div className="work-modal__content">{activeWork.mediaType === "video" && activeWork.mediaUrl ? <video src={activeWork.mediaUrl} poster={activeWork.img || undefined} controls autoPlay playsInline /> : <img src={activeWork.img} alt={"Muestra visual: " + activeWork.title} />}<div><Eyebrow>{activeWork.niche} · {activeWork.format}</Eyebrow><h2>{activeWork.title}</h2><p>{activeWork.note}</p><p className="work-modal__disclaimer">Muestra visual de portafolio. El alcance, las condiciones de publicación y los derechos de uso se confirman en cada propuesta.</p><a className="button button--dark" href="#contacto" onClick={() => setActiveWork(null)}>Crear algo para mi marca <ArrowUpRight size={16} /></a></div></div></div>}
   </div>;
 }

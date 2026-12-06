@@ -1,0 +1,42 @@
+import { createClient } from "@supabase/supabase-js";
+
+const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+
+export const cmsConfigured = Boolean(url && anonKey);
+export const cms = cmsConfigured ? createClient(url!, anonKey!, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+}) : null;
+
+export const OWNER_EMAIL = "valeriabtru@gmail.com";
+
+export type PortfolioMedia = {
+  id: string;
+  title: string;
+  category: string;
+  media_type: "image" | "video";
+  media_url: string;
+  poster_url: string | null;
+  description: string;
+  published: boolean;
+  sort_order: number;
+  created_at?: string;
+};
+
+export type SiteSettings = {
+  hero_title: string;
+  hero_description: string;
+  contact_email: string;
+  contact_whatsapp: string;
+  instagram_url: string;
+  announcement: string;
+};
+
+export const DEFAULT_SETTINGS: SiteSettings = {
+  hero_title: "Tu marca merece una historia real.",
+  hero_description: "Creo contenido UGC que transforma productos, lugares y experiencias en historias cercanas.",
+  contact_email: "valeriabtru@gmail.com",
+  contact_whatsapp: "525633440621",
+  instagram_url: "https://www.instagram.com/valeriabtru_oficial/",
+  announcement: "CREADORA UGC · ESTRATEGIA DE CONTENIDO · CDMX",
+};

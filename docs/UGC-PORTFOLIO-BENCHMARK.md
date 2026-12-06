@@ -1,0 +1,88 @@
+# Benchmark de portafolios UGC y sitios para creadores
+
+**Fecha de consulta:** 6 de diciembre de 2026. **Alcance:** investigación web orientativa, no una clasificación universal de rendimiento. No hay datos comparables públicos para ordenar honestamente 50 sitios por conversión. El benchmark prioriza estructura, pruebas reales, facilidad de contacto, móvil, accesibilidad y administración de contenido.
+
+## Características seleccionadas para Valeria
+
+1. Muestras verticales al inicio, no enterradas debajo de una biografía extensa.
+2. Filtros por nicho y formato; cada pieza con título, tipo, descripción y enlace verificable.
+3. Tarifas base transparentes y alcance contractual aclarado.
+4. Identidad editorial consistente y personalidad de la creadora.
+5. Formulario de brief y CTA a WhatsApp/correo.
+6. Prueba social solo con marcas autorizadas; testimonios y métricas únicamente con evidencia.
+7. CMS privado, roles mínimos y políticas de base de datos; nunca una contraseña maestra en el navegador.
+8. Imágenes optimizadas, videos con póster, lazy loading, movimiento reducido y diseño móvil.
+9. SEO técnico, metadatos sociales, enlaces canónicos y analítica con consentimiento cuando corresponda.
+10. Accesibilidad, contraste, teclado, subtítulos y texto alternativo.
+
+## 50 referencias para una evaluación comparativa
+
+La lista combina portfolios citados en recopilaciones editoriales, herramientas de portfolio, marketplaces y plataformas de creator marketing. No significa que todas sean webs UGC personales ni que estén ordenadas por calidad. Cada una debería revisarse visualmente antes de copiar patrones concretos.
+
+### A. Portfolios de creadoras y estudios publicados en recopilaciones editoriales
+1. Jeca Martinez — https://jecamartinez.com/
+2. Jenna Edwards — https://www.jennagedwards.com/
+3. Justin Jaeger — https://www.justinjaeger.com/
+4. Soda Fountain Studio — https://www.sodafountainstudio.com/
+5. Haley Jones — https://haley-jones.com/
+6. Ann Kathleen — https://www.loveannkathleen.com/
+7. Ryanne Nicole — https://ryannenicole.com/
+8. Sonya Robinson — https://www.sonyalrobinson.com/
+9. Regan Shorter — https://www.reganshorter.com/
+10. Maya Herring — https://mayaherring.com/
+11. Kamila Adel — https://kamilacreations.com/
+12. The Holland Edit — https://thehollandedit.com/
+13. Ashleyzoe — https://ashleyzoe.com/
+14. Vanessa G. — https://www.heyitsvanessa.com/
+15. Caroline J. Kim — https://www.carolinejkim.com/
+16. Aysia Lanae — https://aysialanae.com/
+17. Michelle Henderson — https://lifewithmichelle.com/
+18. Alexis Dee — https://www.alexisdee.com/
+19. Join Palm — https://joinpalm.com/
+20. Lora Ladd — https://www.loraladd.com/
+21. Sara Mc UGC — https://saramc.my.canva.site/
+22. ugclaurenurasek — https://ugclaurenurasek.my.canva.site/
+23. Katie UGC Portfolio — https://katieugc.my.canva.site/
+24. Every Jay Living — https://www.everyjayliving.com/
+25. Lois de Fretes — https://loisdefretes.com/
+26. Charlie G. — https://iamcharlieg.com/
+27. Katie Davies — https://katieugc.my.canva.site/
+28. Heaven Heatherly — https://heavkinz.com/
+29. Anna Schiano — https://annasframes.my.canva.site/
+30. Isla Pedley — https://ugcwithisla.co.uk/
+
+### B. Plataformas de portfolio y media kit
+31. Canva Websites — https://www.canva.com/websites/
+32. Notion Sites — https://www.notion.so/product/sites
+33. Beacons — https://beacons.ai/
+34. Passionfroot — https://www.passionfroot.me/
+35. Collabstr — https://collabstr.com/
+36. Squarespace — https://www.squarespace.com/
+37. Wix — https://www.wix.com/
+38. Hostinger Website Builder — https://www.hostinger.com/website-builder
+39. Adobe Portfolio — https://portfolio.adobe.com/
+40. Carrd — https://carrd.co/
+
+### C. Marketplaces y creator marketing
+41. JoinBrands — https://joinbrands.com/
+42. Insense — https://insense.pro/
+43. Billo — https://billo.app/
+44. Trend / soona — https://soona.co/
+45. Cohley — https://www.cohley.com/
+46. Aspire — https://www.aspire.io/
+47. Creator.co — https://creator.co/
+48. GRIN — https://grin.co/
+49. Upfluence — https://www.upfluence.com/
+50. Modash — https://www.modash.io/
+
+## Fuentes editoriales consultadas
+
+- Site Builder Report, *20+ Inspiring UGC Portfolio Examples* (actualizado 16 nov 2026): https://www.sitebuilderreport.com/inspiration/ugc-portfolios
+- Influencer Marketing Hub, *UGC Creator Portfolio* (29 dic 2025): https://influencermarketinghub.com/ugc-portfolio/
+- Wix, *How to create a UGC portfolio*: https://www.wix.com/blog/how-to-create-a-ugc-portfolio
+- Newcollab, *UGC Portfolio Examples From Real Creators*: https://newcollab.co/ugc-portfolio-examples
+- UGC Creator Portfolio, *Best UGC portfolio websites* (29 oct 2026): https://ugccreatorportfolio.com/best/ugc-portfolio-websites
+
+## Uso de fotografías y videos de Valeria
+
+La búsqueda identificó un perfil público de Instagram bajo el nombre Valeria BT con el handle `@valeriabt_oficial`, pero no se pudo confirmar que sea exactamente la cuenta `@VALERIABTRU_OFICIAL` proporcionada para este proyecto. Por ello no se copian ni republican imágenes de perfiles posiblemente homónimos ni se eluden controles de Instagram/Facebook. El sitio debe usar archivos que Valeria suba mediante el CMS o URLs de publicaciones que ella autorice. Enlace declarado para el proyecto: https://www.instagram.com/valeriabtru_oficial/
