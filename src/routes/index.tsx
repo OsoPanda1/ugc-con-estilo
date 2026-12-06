@@ -60,7 +60,9 @@ function Index() {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [form, setForm] = useState({ name: "", brand: "", email: "", service: "Video UGC", date: "", details: "", reference: "" });
   const [submitted, setSubmitted] = useState(false);
-  const dynamicWorks = cmsMedia.map((item) => ({ img: item.media_type === "image" ? item.media_url : (item.poster_url || ""), niche: item.category, format: item.media_type === "video" ? "Video UGC" : "Fotografía", title: item.title, note: item.description || "Contenido publicado por Valeria.", mediaType: item.media_type, mediaUrl: item.media_url }));\n  const allWorks = [...works, ...dynamicWorks];\n  const shown = filter === "Todos" ? allWorks : allWorks.filter((work) => work.niche === filter);
+  const dynamicWorks = cmsMedia.map((item) => ({ img: item.media_type === "image" ? item.media_url : (item.poster_url || ""), niche: item.category, format: item.media_type === "video" ? "Video UGC" : "Fotografía", title: item.title, note: item.description || "Contenido publicado por Valeria.", mediaType: item.media_type, mediaUrl: item.media_url }));
+  const allWorks = [...works, ...dynamicWorks];
+  const shown = filter === "Todos" ? allWorks : allWorks.filter((work) => work.niche === filter);
   const message = "Hola Valeria. Soy " + form.name + ", de " + form.brand + ". Mi correo es " + form.email + ". Me interesa: " + form.service + ". Fecha estimada: " + (form.date || "Por definir") + ". Detalles: " + (form.details || "Me gustaría conversar sobre la propuesta.") + ". Enlaces de referencia: " + (form.reference || "No compartidos");
   const ready = form.name.trim() && form.brand.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email);
   useEffect(() => {
