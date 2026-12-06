@@ -55,6 +55,8 @@ function TamvSignature({ compact = false }: { compact?: boolean }) {
 }
 
 function Index() {
+  const [cmsSettings, setCmsSettings] = useState<SiteSettings>(DEFAULT_SETTINGS);
+  const [cmsMedia, setCmsMedia] = useState<PortfolioMedia[]>([]);
   const [filter, setFilter] = useState("Todos");
   const [activeWork, setActiveWork] = useState<{ img: string; niche: string; format: string; title: string; note: string; mediaType?: "image" | "video"; mediaUrl?: string } | null>(null);
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -65,6 +67,19 @@ function Index() {
   const shown = filter === "Todos" ? allWorks : allWorks.filter((work) => work.niche === filter);
   const message = "Hola Valeria. Soy " + form.name + ", de " + form.brand + ". Mi correo es " + form.email + ". Me interesa: " + form.service + ". Fecha estimada: " + (form.date || "Por definir") + ". Detalles: " + (form.details || "Me gustaría conversar sobre la propuesta.") + ". Enlaces de referencia: " + (form.reference || "No compartidos");
   const ready = form.name.trim() && form.brand.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email);
+  useEffect(() => {
+    if (!cms) return;
+    let alive = true;
+    Promise.all([
+      cms.from("site_settings").select("value").eq("id", "main").maybeSingle(),
+      cms.from("site_media").select("*").eq("published", true).order("sort_order", { ascending: true }),
+    ]).then(([settingsResult, mediaResult]) => {
+      if (!alive) return;
+      if (settingsResult.data?.value) setCmsSettings({ ...DEFAULT_SETTINGS, ...settingsResult.data.value });
+      if (mediaResult.data) setCmsMedia(mediaResult.data as PortfolioMedia[]);
+    }).catch(() => { /* Keep the public site available if the optional CMS is unavailable. */ });
+    return () => { alive = false; };
+  }, []);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { setActiveWork(null); setMobileMenu(false); } };
     window.addEventListener("keydown", onKey);
