@@ -137,9 +137,10 @@ function Index() {
     <main>
       <section id="inicio" className="hero section-wrap">
         <div className="hero__copy">
+          <img className="hero__brand-banner" src="/valeria-brand-banner.svg" alt="Valeria Bautista · UGC Creator & Content Strategy" width="340" height="110" fetchPriority="high" />
           <div className="hero__pretitle"><span className="status-dot" /> CONTENIDO QUE SE SIENTE, MARCAS QUE SE RECUERDAN</div>
-          <h1>Tu marca merece<br />una historia <em>que se siente.</em></h1>
-          <p className="hero__lead">Creo contenido UGC y narrativas visuales que acercan marcas a personas reales. Ideas frescas, estética cuidada y estrategia para convertir cada experiencia en una historia que merece compartirse.</p>
+          <h1>{cmsSettings.hero_title}</h1>
+          <p className="hero__lead">{cmsSettings.hero_description}</p>
           <div className="hero__actions"><a className="button button--dark" href="#portafolio">Explorar portafolio <ArrowDownRight size={17} /></a><a className="text-link" href="#contacto">Cotizar una campaña <ArrowUpRight size={15} /></a></div>
           <div className="hero__meta"><span><b>✳</b> Belleza & lifestyle</span><span><b>✳</b> Restaurantes & lugares</span><span><b>✳</b> CDMX</span></div>
         </div>
@@ -222,7 +223,7 @@ function Index() {
       <section id="instagram" className="instagram-section section-wrap section-pad">
         <div className="instagram-section__intro">
           <SectionHeading kicker="04 — DESDE INSTAGRAM" title={<>El universo de Valeria,<br /><em>directo desde sus redes.</em></>} copy="Explora su perfil oficial para descubrir publicaciones, Reels, historias destacadas y colaboraciones recientes. El contenido visible depende de la disponibilidad y las condiciones de Instagram." />
-          <a className="button button--dark" href={INSTAGRAM} target="_blank" rel="noreferrer">Ver perfil completo <ArrowUpRight size={16} /></a>
+          <a className="button button--dark" href={cmsSettings.instagram_url || INSTAGRAM} target="_blank" rel="noreferrer">Ver perfil completo <ArrowUpRight size={16} /></a>
         </div>
         <div className="social-showcase">
           <div className="social-showcase__feature">
