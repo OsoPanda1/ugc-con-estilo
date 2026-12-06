@@ -144,9 +144,24 @@ function AdminPage() {
 
   async function removeItem(item: PortfolioMedia) {
     if (!cms || !window.confirm(`¿Eliminar “${item.title}”? Esta acción no se puede deshacer.`)) return;
+    setBusy(true);
     const { error } = await cms.from("site_media").delete().eq("id", item.id);
-    setNotice(error ? "No se pudo eliminar el contenido." : "Contenido eliminado.");
-    if (!error) await loadContent();
+    if (error) {
+      setBusy(false);
+      setNotice("No se pudo eliminar el registro multimedia.");
+      return;
+    }
+    const marker = "/storage/v1/object/public/valeria-media/";
+    const markerIndex = item.media_url.indexOf(marker);
+    let storageWarning = false;
+    if (markerIndex >= 0) {
+      const objectKey = decodeURIComponent(item.media_url.slice(markerIndex + marker.length).split("?")[0]);
+      const { error: storageError } = await cms.storage.from("valeria-media").remove([objectKey]);
+      storageWarning = Boolean(storageError);
+    }
+    setBusy(false);
+    setNotice(storageWarning ? "Registro eliminado. No se pudo borrar el archivo de Storage; revisa el bucket para evitar un archivo huérfano." : "Contenido eliminado.");
+    await loadContent();
   }
 
   if (!cmsConfigured) return <main className="min-h-screen bg-[#f8f5f2] px-5 py-12 text-[#282421]"><div className="mx-auto max-w-2xl rounded-2xl border border-[#ded4cd] bg-white p-8"><a href="/" className="mb-8 inline-flex items-center gap-2 text-sm"><ArrowLeft size={16}/> Volver al sitio</a><ShieldCheck className="mb-4" size={32}/><h1 className="font-serif text-4xl">Centro privado de Valeria</h1><p className="mt-4 leading-7 text-stone-600">El panel está preparado, pero el CMS todavía no tiene credenciales de Supabase. Para proteger la cuenta y conservar los cambios entre dispositivos, configura las variables y políticas indicadas en la guía de instalación. No se usa una contraseña simulada ni almacenamiento local inseguro.</p><p className="mt-4 text-sm">Cuenta propietaria prevista: <strong>{OWNER_EMAIL}</strong></p><a className="mt-6 inline-block underline" href="https://supabase.com/dashboard">Abrir Supabase</a></div></main>;
