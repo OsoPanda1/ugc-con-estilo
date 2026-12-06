@@ -1545,3 +1545,8 @@ body { overflow-x: clip; }
 .hero__brand-banner { display:block; width:min(340px,82%); height:auto; max-height:100px; object-fit:contain; object-position:left center; margin:0 0 clamp(18px,2.2vw,28px); filter:drop-shadow(0 8px 22px rgb(90 35 65 / 8%)); }
 .hero__copy h1 { max-width: 13ch; text-wrap:balance; }
 @media(max-width:760px) { .hero__brand-banner { width:min(300px,88%); max-height:82px; margin-bottom:20px; } .hero__copy h1 { max-width: 100%; } }
+
+
+.brands-collage { margin:28px 0 34px; padding:clamp(12px,2vw,22px); border:1px solid var(--vb-line); border-radius:16px; background:linear-gradient(135deg,#fff,#fff8fc); box-shadow:0 16px 42px rgb(54 18 41 / 6%); }
+.brands-collage img { display:block; width:100%; max-height:460px; object-fit:contain; border-radius:8px; }
+.brands-collage figcaption { margin-top:12px; color:var(--vb-muted-dark); font-size:10px; line-height:1.7; text-align:center; letter-spacing:.04em; }
