@@ -129,6 +129,38 @@ function Index() {
         <p className="section-tamv-credit">TECNOLOGÍA CREADA POR TAMV ONLINE NETWORK · ORGULLOSAMENTE REALMONTENSES</p>
       </section>
 
+      <section className="editorial-showcase section-wrap section-pad" aria-labelledby="editorial-showcase-title">
+        <div className="editorial-showcase__head">
+          <div>
+            <Eyebrow>03 — DIRECCIÓN CREATIVA</Eyebrow>
+            <h2 id="editorial-showcase-title">Una historia visual.<br /><em>Muchos puntos de conexión.</em></h2>
+          </div>
+          <p>Un lookbook editorial combina retrato, producto, lugares y mensajes breves. Esta selección muestra la dirección visual del portafolio; no representa resultados de campañas ni avales comerciales.</p>
+        </div>
+        <div className="editorial-showcase__grid">
+          <figure className="editorial-showcase__tile editorial-showcase__tile--lead">
+            <img src={p1.url} alt="Composición de identidad visual de Valeria Bautista para presentar su trabajo creativo" loading="lazy" decoding="async" />
+            <figcaption><span>01 / IDENTIDAD</span><strong>Una imagen coherente con la marca.</strong></figcaption>
+          </figure>
+          <figure className="editorial-showcase__tile editorial-showcase__tile--portrait">
+            <img src={portrait.url} alt="Retrato de Valeria Bautista como pieza central de su identidad profesional" loading="lazy" decoding="async" />
+            <figcaption><span>02 / CREADORA</span><strong>La persona detrás de la historia.</strong></figcaption>
+          </figure>
+          <figure className="editorial-showcase__tile editorial-showcase__tile--lifestyle">
+            <img src={p2.url} alt="Muestra visual de lifestyle dentro del portafolio UGC" loading="lazy" decoding="async" />
+            <figcaption><span>03 / LIFESTYLE</span><strong>Producto dentro de una experiencia.</strong></figcaption>
+          </figure>
+          <figure className="editorial-showcase__tile editorial-showcase__tile--experience">
+            <img src={p3.url} alt="Muestra visual de lugares y experiencias para narrativas de marca" loading="lazy" decoding="async" />
+            <figcaption><span>04 / EXPERIENCIAS</span><strong>Contexto que ayuda a contar.</strong></figcaption>
+          </figure>
+        </div>
+        <div className="editorial-showcase__footer">
+          <span>RETRATO · LIFESTYLE · PRODUCTO · EXPERIENCIAS</span>
+          <a className="text-link" href="#contacto">Crear una dirección para tu marca <ArrowUpRight size={15} /></a>
+        </div>
+      </section>
+
       <section id="instagram" className="instagram-section section-wrap section-pad">
         <div className="instagram-section__intro">
           <SectionHeading kicker="03 — DESDE INSTAGRAM" title={<>El universo de Valeria,<br /><em>directo desde sus redes.</em></>} copy="Explora su perfil oficial para descubrir publicaciones, Reels, historias destacadas y colaboraciones recientes. El contenido visible depende de la disponibilidad y las condiciones de Instagram." />
