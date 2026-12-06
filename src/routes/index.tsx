@@ -29,9 +29,9 @@ const works = [
   { img: p3.url, niche: "Restaurantes", format: "Experiencia local", title: "Un lugar para descubrir", note: "Experiencias gastronómicas y lugares de la Ciudad de México." },
 ];
 const brands = [
-  ["api", "by mímico"], ["vainila", "Health & green bar"], ["A&K BEAUTY CENTER", "Belleza"], ["Felibert & Loza", "Advanced Dentistry"],
-  ["EMPLOYEES ONLY", "Mixology workshops · Roma Norte"], ["CASA ARTEMISA", "Lifestyle"], ["VSB LASER CENTER", "Belleza y bienestar"],
-  ["vinito& finanzas", "Contenido de marca"], ["WOMED", "Women's clinic & fertility Mexico"], ["EXQUISITO CAFE", "Gastronomía"],
+  ["api", "by mímico"], ["vainila", "Health & green bar"], ["A&K BEAUTY CENTER", "Colaboración registrada"], ["Felibert & Loza", "Advanced Dentistry"],
+  ["EMPLOYEES ONLY", "Mixology workshops · Roma Norte · CDMX · Est. 2024"], ["CASA ARTEMISA", "Colaboración registrada"], ["VSB LASER CENTER", "Colaboración registrada"],
+  ["vinito& finanzas", "Colaboración registrada"], ["WOMED", "Women's clinic & fertility Mexico"], ["EXQUISITO CAFE", "Colaboración registrada"],
 ];
 const services = [
   ["01", "Videos UGC", "Videos verticales con narrativa natural, demostración y un mensaje adaptado al objetivo de la marca.", "TikTok · Reels · Ads"],
@@ -88,7 +88,7 @@ function Index() {
           <div className="hero__meta"><span><b>✳</b> Belleza & lifestyle</span><span><b>✳</b> Restaurantes & lugares</span><span><b>✳</b> CDMX</span></div>
         </div>
         <div className="hero__visual">
-          <div className="hero__image-frame"><img src={portrait.url} alt="Retrato editorial de la creadora UGC Valeria Bautista" fetchPriority="high" /><div className="hero__image-overlay"><span>CREATIVIDAD CON INTENCIÓN</span><span>CDMX · MÉXICO</span></div></div>
+          <div className="hero__image-frame"><img src={portrait.url} alt="Imagen editorial de portada para el portafolio UGC de Valeria Bautista" fetchPriority="high" /><div className="hero__image-overlay"><span>CREATIVIDAD CON INTENCIÓN</span><span>CDMX · MÉXICO</span></div></div>
           <div className="hero__floating hero__floating--top"><Sparkles size={16} /><span>Historias auténticas<br /><b>con intención de marca</b></span></div>
           <div className="hero__floating hero__floating--bottom"><span className="floating-index">01 / 06</span><span>Una idea.<br /><b>Muchas formas de conectar.</b></span><ArrowUpRight size={19} /></div>
           <div className="hero__orbit" aria-hidden="true">UGC · STORYTELLING · EXPERIENCIAS · </div>
