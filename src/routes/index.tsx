@@ -6,6 +6,7 @@ import hero from "@/assets/hero.jpg.asset.json";
 import p1 from "@/assets/p1.jpg.asset.json";
 import p2 from "@/assets/p2.jpg.asset.json";
 import p3 from "@/assets/p3.jpg.asset.json";
+import collaborationsImage from "@/assets/colaboraciones.png";
 import { cms, DEFAULT_SETTINGS, type PortfolioMedia, type SiteSettings } from "@/lib/cms-client";
 import { ValeriaBrand } from "@/components/ValeriaBrand";
 
@@ -249,7 +250,7 @@ function Index() {
 
       <section className="pillars-section"><div className="section-wrap pillars-layout"><div><Eyebrow>06 — LA DIFERENCIA</Eyebrow><h2>La conexión es<br />parte de la <em>estrategia.</em></h2><p className="pillars-intro">El UGC funciona cuando el contenido se siente natural, el mensaje es claro y cada formato tiene un propósito.</p><a href="#contacto" className="text-link">Hablemos de tu objetivo <ArrowUpRight size={15} /></a></div><div className="pillars-grid">{pillars.map(([title, desc], i) => <article key={title}><span>0{i + 1}</span><h3>{title}</h3><p>{desc}</p></article>)}</div></div></section>
 
-      <section id="marcas" className="brands-section section-wrap section-pad"><div className="brands-section__head"><SectionHeading kicker="07 — COLABORACIONES" title={<>Cada marca tiene<br />su propia <em>historia.</em></>} copy="Colaboraciones registradas en distintos universos de marca. La inclusión identifica experiencia de trabajo y no implica un aval ni una opinión pública de la marca."/><span className="brands-count">10 <small>marcas<br />registradas</small></span></div><div className="brands-grid">{brands.map(([brand, category], i) => <div className="brand-tile" key={brand}><span className="brand-tile__number">{String(i + 1).padStart(2, "0")}</span><strong>{brand}</strong><small>{category}</small></div>)}</div>
+      <section id="marcas" className="brands-section section-wrap section-pad"><div className="brands-section__head"><SectionHeading kicker="07 — COLABORACIONES" title={<>Cada marca tiene<br />su propia <em>historia.</em></>} copy="Colaboraciones registradas en distintos universos de marca. La inclusión identifica experiencia de trabajo y no implica un aval ni una opinión pública de la marca."/><span className="brands-count">10 <small>marcas<br />registradas</small></span></div><figure className="brands-collage"><img src={collaborationsImage} alt="Composición visual de colaboraciones y marcas incluidas en el portafolio de Valeria Bautista" loading="lazy" decoding="async" /><figcaption>Registro visual de colaboraciones. La presencia de una marca no implica un aval ni un testimonio.</figcaption></figure><div className="brands-grid">{brands.map(([brand, category], i) => <div className="brand-tile" key={brand}><span className="brand-tile__number">{String(i + 1).padStart(2, "0")}</span><strong>{brand}</strong><small>{category}</small></div>)}</div>
         <p className="section-tamv-credit">TECNOLOGÍA CREADA POR TAMV ONLINE NETWORK · ORGULLOSAMENTE REALMONTENSES</p>
       </section>
 
