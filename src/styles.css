@@ -740,3 +740,24 @@ body { background: var(--paper); color: var(--charcoal); }
   .valeria-brand-visual { width: calc(100% - 28px); padding: 22px 0 30px; }
   .valeria-brand-visual img { border-radius: 10px; box-shadow: 0 14px 38px #29132f18; }
 }
+
+/* Official Instagram profile showcase */
+.instagram-section { background: linear-gradient(145deg, #fff8fc 0%, #fff 52%, #f8eaf2 100%); }
+.instagram-section__intro { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 30px; }
+.instagram-section__intro .section-heading { margin-bottom: 0; }
+.instagram-section__frame { width: min(100%, 920px); margin: 0 auto; overflow: hidden; border: 1px solid #ead4e0; border-radius: 22px; background: #fff; box-shadow: 0 24px 70px #5b15331a; }
+.instagram-section__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 20px; border-bottom: 1px solid #f0e4eb; color: #4b2738; font-size: 11px; font-weight: 700; letter-spacing: .13em; }
+.instagram-section__bar span:first-child { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; letter-spacing: .02em; }
+.instagram-section__frame iframe { display: block; width: 100%; height: 720px; border: 0; background: #fff; }
+.instagram-section__fallback { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 16px 20px; border-top: 1px solid #f0e4eb; }
+.instagram-section__fallback p, .instagram-section__note { color: #756572; font-size: 13px; line-height: 1.7; }
+.instagram-section__fallback p { margin: 0; }
+.instagram-section__fallback a { display: inline-flex; align-items: center; gap: 6px; color: #b82f72; font-weight: 700; white-space: nowrap; }
+.instagram-section__note { max-width: 920px; margin: 18px auto 0; }
+@media (max-width: 720px) {
+  .instagram-section__intro { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .instagram-section__frame { border-radius: 14px; }
+  .instagram-section__frame iframe { height: 620px; }
+  .instagram-section__bar { padding: 14px; font-size: 9px; }
+  .instagram-section__fallback { align-items: flex-start; flex-direction: column; padding: 14px; }
+}
