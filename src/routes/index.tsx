@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
 const WHATSAPP = "525633440621";
 const EMAIL = "valeriabtru@gmail.com";
 const INSTAGRAM = "https://www.instagram.com/valeriabtru_oficial/";
-const nav = [["Portafolio", "#portafolio"], ["Instagram", "#instagram"], ["Servicios", "#servicios"], ["Marcas", "#marcas"], ["Tarifas", "#tarifas"], ["Contacto", "#contacto"]];
+const nav = [["Portafolio", "#portafolio"], ["Instagram", "#instagram"], ["Servicios", "#servicios"], ["Marcas", "#marcas"], ["Opiniones", "#opiniones"], ["Tarifas", "#tarifas"], ["Contacto", "#contacto"]];
 const works = [
   { img: portrait.url, niche: "Belleza", format: "Retrato de creadora", title: "Belleza en primera persona", note: "Retrato original de Valeria. Presenta a la creadora; no se atribuye a una campaña comercial ni a resultados de marca." },
   { img: p2.url, niche: "Lifestyle", format: "Muestra visual", title: "Lifestyle y producto", note: "Muestra visual de estilo. El contexto de marca, el objetivo y los entregables se añadirán cuando estén documentados y autorizados." },
@@ -64,6 +64,10 @@ function Index() {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [form, setForm] = useState({ name: "", brand: "", email: "", service: "Video UGC", date: "", details: "", reference: "" });
   const [submitted, setSubmitted] = useState(false);
+  const [reviews, setReviews] = useState<Array<{ id: string; client_name: string; brand_name: string | null; role: string | null; comment: string; rating: number }>>([]);
+  const [reviewForm, setReviewForm] = useState({ client_name: "", brand_name: "", role: "", comment: "", rating: 5, consent: false });
+  const [reviewNotice, setReviewNotice] = useState("");
+  const [reviewBusy, setReviewBusy] = useState(false);
   const dynamicWorks = cmsMedia.map((item) => ({ img: item.media_type === "image" ? item.media_url : (item.poster_url || ""), niche: item.category, format: item.media_type === "video" ? "Video UGC" : "Fotografía", title: item.title, note: item.description || "Contenido publicado por Valeria.", mediaType: item.media_type, mediaUrl: item.media_url }));
   const allWorks = [...works, ...dynamicWorks];
   const shown = filter === "Todos" ? allWorks : allWorks.filter((work) => work.niche === filter);
@@ -75,13 +79,46 @@ function Index() {
     Promise.all([
       cms.from("site_settings").select("value").eq("id", "main").maybeSingle(),
       cms.from("site_media").select("*").eq("published", true).order("sort_order", { ascending: true }),
-    ]).then(([settingsResult, mediaResult]) => {
+      cms.from("client_feedback").select("id,client_name,brand_name,role,comment,rating").eq("approved", true).eq("published", true).order("created_at", { ascending: false }).limit(6),
+    ]).then(([settingsResult, mediaResult, reviewsResult]) => {
       if (!alive) return;
       if (settingsResult.data?.value) setCmsSettings({ ...DEFAULT_SETTINGS, ...settingsResult.data.value });
       if (mediaResult.data) setCmsMedia(mediaResult.data as PortfolioMedia[]);
+      if (reviewsResult.data) setReviews(reviewsResult.data as typeof reviews);
     }).catch(() => { /* Keep the public site available if the optional CMS is unavailable. */ });
     return () => { alive = false; };
   }, []);
+  async function submitReview(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!cms) {
+      setReviewNotice("El envío de opiniones aún no está habilitado: falta configurar el CMS seguro. Puedes contactar directamente a Valeria.");
+      return;
+    }
+    if (!reviewForm.consent || reviewForm.comment.trim().length < 20) {
+      setReviewNotice("Confirma el permiso de publicación y escribe una opinión de al menos 20 caracteres.");
+      return;
+    }
+    setReviewBusy(true);
+    setReviewNotice("");
+    const { error } = await cms.from("client_feedback").insert({
+      client_name: reviewForm.client_name.trim().slice(0, 80),
+      brand_name: reviewForm.brand_name.trim().slice(0, 100) || null,
+      role: reviewForm.role.trim().slice(0, 100) || null,
+      comment: reviewForm.comment.trim().slice(0, 1200),
+      rating: Math.min(5, Math.max(1, reviewForm.rating)),
+      consent_to_publish: reviewForm.consent,
+      approved: false,
+      published: false,
+    });
+    setReviewBusy(false);
+    if (error) {
+      setReviewNotice("No se pudo enviar la opinión. El sistema de opiniones puede estar pendiente de configuración; inténtalo más tarde o contacta a Valeria.");
+      return;
+    }
+    setReviewForm({ client_name: "", brand_name: "", role: "", comment: "", rating: 5, consent: false });
+    setReviewNotice("Opinión recibida. Se mostrará públicamente solo después de la revisión y aprobación de Valeria.");
+  }
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { setActiveWork(null); setMobileMenu(false); } };
     window.addEventListener("keydown", onKey);
@@ -121,6 +158,22 @@ function Index() {
       </section>
 
       <section className="brand-strip" aria-label="Marcas y colaboraciones"><div className="brand-strip__intro"><span>01 — EXPERIENCIA</span><p>Marcas y espacios con los que he colaborado</p></div><div className="brand-strip__logos">{brands.slice(0, 5).map(([brand], i) => <span key={brand} className={"brand-word brand-word--" + i}>{brand}</span>)}</div></section>
+
+      <section id="opiniones" className="feedback-section section-wrap section-pad" aria-labelledby="feedback-title">
+        <div className="feedback-heading">
+          <div><Eyebrow>08 — EXPERIENCIAS REALES</Eyebrow><h2 id="feedback-title">La confianza se construye<br /><em>colaboración a colaboración.</em></h2><p>Opiniones de clientes y marcas, publicadas únicamente con autorización y revisión. No mostramos testimonios de ejemplo ni comentarios sin verificar.</p></div>
+          <div className="feedback-proof"><strong>{reviews.length.toString().padStart(2, "0")}</strong><span>opiniones<br />aprobadas</span></div>
+        </div>
+        {reviews.length > 0 ? <div className="feedback-grid">{reviews.map((review) => <article className="feedback-card" key={review.id}><div className="feedback-card__stars" aria-label={review.rating + " de 5 estrellas"}>{Array.from({ length: 5 }, (_, i) => <span key={i} aria-hidden="true" className={i < review.rating ? "is-filled" : ""}>★</span>)}</div><blockquote>“{review.comment}”</blockquote><div className="feedback-card__byline"><strong>{review.client_name}</strong>{review.brand_name && <span>{review.brand_name}</span>}{review.role && <small>{review.role}</small>}</div></article>)}</div> : <div className="feedback-empty"><span className="feedback-empty__mark">VB</span><div><strong>El espacio para tu experiencia está abierto.</strong><p>Cuando una marca comparta su opinión y Valeria la autorice, aparecerá aquí. Las opiniones se moderan para proteger la autenticidad y el consentimiento.</p></div></div>}
+        <details className="feedback-form-wrap"><summary>Compartir una experiencia de colaboración <ArrowDownRight size={15} /></summary><form className="feedback-form" onSubmit={submitReview}>
+          <div className="feedback-form__fields"><label>Tu nombre *<input required maxLength={80} autoComplete="name" value={reviewForm.client_name} onChange={(e) => setReviewForm({ ...reviewForm, client_name: e.target.value })} /></label><label>Marca o empresa<input maxLength={100} value={reviewForm.brand_name} onChange={(e) => setReviewForm({ ...reviewForm, brand_name: e.target.value })} /></label><label>Tu cargo (opcional)<input maxLength={100} value={reviewForm.role} onChange={(e) => setReviewForm({ ...reviewForm, role: e.target.value })} /></label><label>Calificación<select value={reviewForm.rating} onChange={(e) => setReviewForm({ ...reviewForm, rating: Number(e.target.value) })}><option value={5}>5 — Excelente</option><option value={4}>4 — Muy buena</option><option value={3}>3 — Buena</option><option value={2}>2 — Mejorable</option><option value={1}>1 — Necesita mejorar</option></select></label></div>
+          <label>Tu opinión *<textarea required minLength={20} maxLength={1200} rows={4} value={reviewForm.comment} onChange={(e) => setReviewForm({ ...reviewForm, comment: e.target.value })} placeholder="Cuéntanos sobre la comunicación, el proceso creativo o la colaboración (mínimo 20 caracteres)." /></label>
+          <label className="feedback-consent"><input type="checkbox" required checked={reviewForm.consent} onChange={(e) => setReviewForm({ ...reviewForm, consent: e.target.checked })} /><span>Autorizo a Valeria Bautista a revisar esta opinión y, si la aprueba, publicarla en este portafolio con mi nombre y los datos de marca que proporcioné.</span></label>
+          <button className="button button--dark" type="submit" disabled={reviewBusy}>{reviewBusy ? "Enviando…" : "Enviar opinión para revisión"} <ArrowUpRight size={15} /></button>
+          {reviewNotice && <p className="feedback-notice" role="status">{reviewNotice}</p>}
+        </form></details>
+        <p className="feedback-disclaimer">Las opiniones enviadas no se publican automáticamente. La presencia de una marca en la sección de colaboraciones no implica que haya emitido un testimonio o aval.</p>
+      </section>
 
       <section id="portafolio" className="portfolio section-wrap section-pad">
         <div className="portfolio__top"><SectionHeading kicker="02 — EL TRABAJO" title={<>Ideas que detienen<br />el scroll <em>con intención.</em></>} copy="Una selección visual de formatos y universos creativos. Explora por categoría y abre cada pieza para verla con más detalle."/><div className="portfolio__aside"><span className="outline-number">{String(allWorks.length).padStart(2, "0")}</span><p>Formatos nativos.<br />Experiencias memorables.</p></div></div>
@@ -195,7 +248,7 @@ function Index() {
 
       <section className="pillars-section"><div className="section-wrap pillars-layout"><div><Eyebrow>06 — LA DIFERENCIA</Eyebrow><h2>La conexión es<br />parte de la <em>estrategia.</em></h2><p className="pillars-intro">El UGC funciona cuando el contenido se siente natural, el mensaje es claro y cada formato tiene un propósito.</p><a href="#contacto" className="text-link">Hablemos de tu objetivo <ArrowUpRight size={15} /></a></div><div className="pillars-grid">{pillars.map(([title, desc], i) => <article key={title}><span>0{i + 1}</span><h3>{title}</h3><p>{desc}</p></article>)}</div></div></section>
 
-      <section id="marcas" className="brands-section section-wrap section-pad"><div className="brands-section__head"><SectionHeading kicker="07 — COLABORACIONES" title={<>Cada marca tiene<br />su propia <em>historia.</em></>} copy="Experiencias y colaboraciones registradas en distintos universos de marca. Los nombres se presentan como referencias de colaboración, no como avales ni testimonios."/><span className="brands-count">10 <small>marcas<br />registradas</small></span></div><div className="brands-grid">{brands.map(([brand, category], i) => <div className="brand-tile" key={brand}><span className="brand-tile__number">{String(i + 1).padStart(2, "0")}</span><strong>{brand}</strong><small>{category}</small></div>)}</div>
+      <section id="marcas" className="brands-section section-wrap section-pad"><div className="brands-section__head"><SectionHeading kicker="07 — COLABORACIONES" title={<>Cada marca tiene<br />su propia <em>historia.</em></>} copy="Colaboraciones registradas en distintos universos de marca. La inclusión identifica experiencia de trabajo y no implica un aval ni una opinión pública de la marca."/><span className="brands-count">10 <small>marcas<br />registradas</small></span></div><div className="brands-grid">{brands.map(([brand, category], i) => <div className="brand-tile" key={brand}><span className="brand-tile__number">{String(i + 1).padStart(2, "0")}</span><strong>{brand}</strong><small>{category}</small></div>)}</div>
         <p className="section-tamv-credit">TECNOLOGÍA CREADA POR TAMV ONLINE NETWORK · ORGULLOSAMENTE REALMONTENSES</p>
       </section>
 
