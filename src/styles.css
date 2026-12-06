@@ -1472,3 +1472,10 @@ body { overflow-x: clip; }
   .editorial-showcase__tile img { transition: none; }
   .editorial-showcase__tile:hover img { transform: none; }
 }
+
+/* Fifth repository asset: a compact campaign tile balances the editorial mosaic. */
+.editorial-showcase__tile--campaign { grid-column: 3; grid-row: 2; }
+@media (max-width: 760px) {
+  .editorial-showcase__tile--experience { grid-column: 1; grid-row: 3; }
+  .editorial-showcase__tile--campaign { grid-column: 2; grid-row: 3; }
+}
