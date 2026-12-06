@@ -12,7 +12,7 @@ export const Route = createFileRoute("/")({
   head: () => ({ meta: [
     { title: "Valeria Bautista | Creadora UGC & Estratega de Contenido en CDMX" },
     { name: "description", content: "Contenido UGC, videos para marcas, lifestyle, belleza, restaurantes y experiencias en Ciudad de México. Conoce los servicios y solicita una cotización." },
-    { name: "theme-color", content: "#f8f5f2" },
+    { name: "theme-color", content: "#fff3fa" },
     { property: "og:title", content: "Valeria Bautista — UGC con intención" },
     { property: "og:description", content: "Autenticidad que conecta marcas con personas. Creadora UGC y estratega de contenido en CDMX." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
