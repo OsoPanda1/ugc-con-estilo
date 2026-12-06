@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Check, ChevronDown, Clapperboard, Instagram, Mail, Menu, MessageCircle, Play, Sparkles, X } from "lucide-react";
 import portrait from "@/assets/portrait.jpg.asset.json";
+import hero from "@/assets/hero.jpg.asset.json";
 import p1 from "@/assets/p1.jpg.asset.json";
 import p2 from "@/assets/p2.jpg.asset.json";
 import p3 from "@/assets/p3.jpg.asset.json";
@@ -153,6 +154,10 @@ function Index() {
           <figure className="editorial-showcase__tile editorial-showcase__tile--experience">
             <img src={p3.url} alt="Muestra visual de lugares y experiencias para narrativas de marca" loading="lazy" decoding="async" />
             <figcaption><span>04 / EXPERIENCIAS</span><strong>Contexto que ayuda a contar.</strong></figcaption>
+          </figure>
+          <figure className="editorial-showcase__tile editorial-showcase__tile--campaign">
+            <img src={hero.url} alt="Imagen editorial adicional del portafolio para presentar una idea de campaña" loading="lazy" decoding="async" />
+            <figcaption><span>05 / CAMPAÑA</span><strong>Una primera impresión con intención.</strong></figcaption>
           </figure>
         </div>
         <div className="editorial-showcase__footer">
