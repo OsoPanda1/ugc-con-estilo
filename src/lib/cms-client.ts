@@ -33,8 +33,8 @@ export type SiteSettings = {
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
-  hero_title: "Tu marca merece una historia real.",
-  hero_description: "Creo contenido UGC que transforma productos, lugares y experiencias en historias cercanas.",
+  hero_title: "Tu marca merece una historia que se siente.",
+  hero_description: "Creo contenido UGC y narrativas visuales que acercan marcas a personas reales. Ideas frescas, estética cuidada y estrategia para convertir cada experiencia en una historia que merece compartirse.",
   contact_email: "valeriabtru@gmail.com",
   contact_whatsapp: "525633440621",
   instagram_url: "https://www.instagram.com/valeriabtru_oficial/",
