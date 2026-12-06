@@ -117,6 +117,15 @@ Fuente de descubrimiento: [Site Builder Report — 20+ Inspiring UGC Portfolio E
 - [Framer Awards](https://www.framer.com/awards/) — categorías de storytelling, interacciones, animación y diseño visual.
 - [Awwwards](https://www.awwwards.com/) — inspiración y selección editorial de sitios interactivos; los premios no garantizan conversión ni rendimiento.
 
+
+## Umbrales técnicos que complementan la revisión visual
+
+- **Contraste:** usar WCAG 2.2 AA como mínimo: 4.5:1 para texto normal y 3:1 para texto grande. La marca no justifica texto de bajo contraste en elementos de interfaz. Fuente: [W3C WAI — Contrast Minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
+- **Estabilidad y velocidad percibida:** tomar como objetivos Core Web Vitals en el percentil 75: LCP ≤ 2.5 s, INP ≤ 200 ms y CLS ≤ 0.1. Fuente: [web.dev — Core Web Vitals thresholds](https://web.dev/articles/defining-core-web-vitals-thresholds).
+- **UX móvil:** revisar navegación, filtros, galería y CTA táctiles. Baymard publica benchmarks basados en evaluaciones manuales de grandes muestras de comercio electrónico; su investigación de 2026 identifica deficiencias comunes en navegación, filtros, imágenes y páginas de producto móvil. Fuente: [Baymard — Mobile ecommerce usability](https://baymard.com/research/mcommerce-usability) y [Product page UX](https://baymard.com/research/product-page).
+
+Estos umbrales son objetivos de aceptación para la siguiente ronda de QA, no resultados medidos del sitio actual.
+
 ## Límites de la investigación
 
 La selección es un mapa de referencias públicas, no una auditoría de código de cada dominio ni una afirmación de que estos sean los 50 mejores sitios del mundo por conversión. No se han obtenido analíticas privadas, tasas de venta, embudos ni resultados comerciales comparables. La prioridad de implementación se basa en patrones observables y en la adecuación al objetivo concreto del sitio de Valeria.
