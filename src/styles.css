@@ -65,7 +65,7 @@
   --color-gold: var(--gold);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
-  --font-serif: "Playfair Display", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -79,28 +79,28 @@
 
 :root {
   --radius: 0.25rem;
-  --background: oklch(0.966 0.008 80);
-  --foreground: oklch(0.21 0.004 285);
-  --card: oklch(0.985 0.005 80);
-  --card-foreground: oklch(0.21 0.004 285);
-  --popover: oklch(0.985 0.005 80);
-  --popover-foreground: oklch(0.21 0.004 285);
-  --primary: oklch(0.21 0.004 285);
-  --primary-foreground: oklch(0.966 0.008 80);
-  --secondary: oklch(0.93 0.014 80);
-  --secondary-foreground: oklch(0.21 0.004 285);
-  --muted: oklch(0.93 0.014 80);
-  --muted-foreground: oklch(0.42 0.006 285);
-  --accent: oklch(0.73 0.07 65);
-  --accent-foreground: oklch(0.21 0.004 285);
-  --gold: oklch(0.73 0.07 65);
-  --ink: oklch(0.19 0.004 285);
-  --ink-foreground: oklch(0.966 0.008 80);
+  --background: oklch(0.13 0.004 60);
+  --foreground: oklch(0.95 0.012 85);
+  --card: oklch(0.17 0.005 60);
+  --card-foreground: oklch(0.95 0.012 85);
+  --popover: oklch(0.17 0.005 60);
+  --popover-foreground: oklch(0.95 0.012 85);
+  --primary: oklch(0.8 0.08 80);
+  --primary-foreground: oklch(0.13 0.004 60);
+  --secondary: oklch(0.2 0.006 60);
+  --secondary-foreground: oklch(0.95 0.012 85);
+  --muted: oklch(0.2 0.006 60);
+  --muted-foreground: oklch(0.68 0.015 80);
+  --accent: oklch(0.8 0.08 80);
+  --accent-foreground: oklch(0.13 0.004 60);
+  --gold: oklch(0.8 0.08 80);
+  --ink: oklch(0.09 0.003 60);
+  --ink-foreground: oklch(0.95 0.012 85);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.88 0.015 80);
-  --input: oklch(0.88 0.015 80);
-  --ring: oklch(0.73 0.07 65);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.8 0.08 80);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -165,3 +165,10 @@
 
 html { scroll-behavior: smooth; }
 body { font-family: var(--font-sans); }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@utility animate-marquee { animation: marquee 40s linear infinite; }
+@utility text-gold-gradient {
+  background: linear-gradient(110deg, oklch(0.88 0.06 85), oklch(0.72 0.1 70), oklch(0.9 0.05 90));
+  background-clip: text; color: transparent;
+}
