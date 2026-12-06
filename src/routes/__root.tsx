@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Valeria Bautista | Creadora UGC & Estratega de Contenido en CDMX" },
       { name: "description", content: "Contenido UGC, belleza, lifestyle, restaurantes y experiencias en Ciudad de México." },
       { name: "author", content: "Valeria Bautista" },
-      { property: "og:title", content: "Valeria Bautista — Creadora UGC & Estrategia de Conversión" },
+      { property: "og:title", content: "Valeria Bautista | Creadora UGC & Estratega de Contenido en CDMX" },
       { property: "og:description", content: "Contenido UGC, belleza, lifestyle, restaurantes y experiencias en Ciudad de México." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
