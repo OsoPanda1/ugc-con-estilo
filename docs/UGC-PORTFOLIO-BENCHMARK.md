@@ -19,27 +19,37 @@
 
 La lista combina portfolios citados en recopilaciones editoriales, herramientas de portfolio, marketplaces y plataformas de creator marketing. No significa que todas sean webs UGC personales ni que estén ordenadas por calidad. Cada una debería revisarse visualmente antes de copiar patrones concretos.
 
-### A. Portfolios y ejemplos publicados
-1. Jeca Martinez — https://www.sitebuilderreport.com/inspiration/ugc-portfolios
-2. The Holland Edit — https://www.sitebuilderreport.com/inspiration/ugc-portfolios
-3. Ashleyzoe — https://www.sitebuilderreport.com/inspiration/ugc-portfolios
-4. Vanessa G. — https://www.sitebuilderreport.com/inspiration/ugc-portfolios
-5. Caroline J. Kim — https://www.sitebuilderreport.com/inspiration/ugc-portfolios
-6. Aysia Lanae — https://www.sitebuilderreport.com/inspiration/ugc-portfolios
-7. Michelle Henderson — https://www.sitebuilderreport.com/inspiration/ugc-portfolios
-8. Alexis Dee — https://www.sitebuilderreport.com/inspiration/ugc-portfolios
-9. Join Palm — https://www.sitebuilderreport.com/inspiration/ugc-portfolios
-10. Lora Ladd — https://www.sitebuilderreport.com/inspiration/ugc-portfolios
-11. Sara Mc — https://www.sitebuilderreport.com/inspiration/ugc-portfolios
-12. ugclaurenurasek — https://www.sitebuilderreport.com/inspiration/ugc-portfolios
-13. Katie UGC — https://www.sitebuilderreport.com/inspiration/ugc-portfolios
-14. Every Jay Living — https://www.sitebuilderreport.com/inspiration/ugc-portfolios
-15. Lois de Fretes — https://www.sitebuilderreport.com/inspiration/ugc-portfolios
-16. Charlie G. — https://www.sitebuilderreport.com/inspiration/ugc-portfolios
-17. Wilhelmina Rose — https://www.wix.com/blog/how-to-create-a-ugc-portfolio
-18. Lauren Nicole Miller — https://www.wix.com/blog/how-to-create-a-ugc-portfolio
-19. Katie Davies — https://influencermarketinghub.com/ugc-portfolio/
-20. Heaven Heatherly — https://influencermarketinghub.com/ugc-portfolio/
+### A. Portfolios de creadoras y estudios publicados en recopilaciones editoriales
+1. Jeca Martinez — https://jecamartinez.com/
+2. Jenna Edwards — https://www.jennagedwards.com/
+3. Justin Jaeger — https://www.justinjaeger.com/
+4. Soda Fountain Studio — https://www.sodafountainstudio.com/
+5. Haley Jones — https://haley-jones.com/
+6. Ann Kathleen — https://www.loveannkathleen.com/
+7. Ryanne Nicole — https://ryannenicole.com/
+8. Sonya Robinson — https://www.sonyalrobinson.com/
+9. Regan Shorter — https://www.reganshorter.com/
+10. Maya Herring — https://mayaherring.com/
+11. Kamila Adel — https://kamilacreations.com/
+12. The Holland Edit — https://thehollandedit.com/
+13. Ashleyzoe — https://ashleyzoe.com/
+14. Vanessa G. — https://www.heyitsvanessa.com/
+15. Caroline J. Kim — https://www.carolinejkim.com/
+16. Aysia Lanae — https://aysialanae.com/
+17. Michelle Henderson — https://lifewithmichelle.com/
+18. Alexis Dee — https://www.alexisdee.com/
+19. Join Palm — https://joinpalm.com/
+20. Lora Ladd — https://www.loraladd.com/
+21. Sara Mc UGC — https://saramc.my.canva.site/
+22. ugclaurenurasek — https://ugclaurenurasek.my.canva.site/
+23. Katie UGC Portfolio — https://katieugc.my.canva.site/
+24. Every Jay Living — https://www.everyjayliving.com/
+25. Lois de Fretes — https://loisdefretes.com/
+26. Charlie G. — https://iamcharlieg.com/
+27. Katie Davies — https://katieugc.my.canva.site/
+28. Heaven Heatherly — https://heavkinz.com/
+29. Anna Schiano — https://annasframes.my.canva.site/
+30. Isla Pedley — https://ugcwithisla.co.uk/
 
 ### B. Plataformas de portfolio y media kit
 21. Canva Websites — https://www.canva.com/websites/
