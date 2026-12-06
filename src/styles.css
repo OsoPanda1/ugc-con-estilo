@@ -878,7 +878,7 @@ img { image-rendering: auto; }
 .main-nav a:hover { color: var(--vb-pink-deep); }
 .header-cta { border-color: var(--vb-pink); background: var(--vb-pink); color: #fff; font-weight: 650; }
 .header-cta:hover { background: var(--vb-pink-deep); color: #fff; }
-.hero { position: relative; min-height: min(780px, auto); padding-top: clamp(52px, 7vw, 92px); padding-bottom: 36px; }
+.hero { position: relative; min-height: 0; padding-top: clamp(52px, 7vw, 92px); padding-bottom: 36px; }
 .hero__copy { z-index: 2; }
 .hero__pretitle { color: var(--vb-pink-deep); font-size: 10px; line-height: 1.6; font-weight: 750; letter-spacing: .12em; }
 .status-dot { background: var(--vb-pink); box-shadow: 0 0 0 4px #d10b6819; }
