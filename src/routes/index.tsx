@@ -58,10 +58,10 @@ function Index() {
   const [filter, setFilter] = useState("Todos");
   const [activeWork, setActiveWork] = useState<(typeof works)[number] | null>(null);
   const [mobileMenu, setMobileMenu] = useState(false);
-  const [form, setForm] = useState({ name: "", brand: "", email: "", service: "Video UGC", date: "", details: "" });
+  const [form, setForm] = useState({ name: "", brand: "", email: "", service: "Video UGC", date: "", details: "", reference: "" });
   const [submitted, setSubmitted] = useState(false);
   const shown = filter === "Todos" ? works : works.filter((work) => work.niche === filter);
-  const message = "Hola Valeria. Soy " + form.name + ", de " + form.brand + ". Mi correo es " + form.email + ". Me interesa: " + form.service + ". Fecha estimada: " + (form.date || "Por definir") + ". Detalles: " + (form.details || "Me gustaría conversar sobre la propuesta.");
+  const message = "Hola Valeria. Soy " + form.name + ", de " + form.brand + ". Mi correo es " + form.email + ". Me interesa: " + form.service + ". Fecha estimada: " + (form.date || "Por definir") + ". Detalles: " + (form.details || "Me gustaría conversar sobre la propuesta.") + ". Enlaces de referencia: " + (form.reference || "No compartidos");
   const ready = form.name.trim() && form.brand.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { setActiveWork(null); setMobileMenu(false); } };
@@ -124,6 +124,7 @@ function Index() {
         <label>Correo de contacto *<input type="email" autoComplete="email" required value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} placeholder="nombre@empresa.com" /></label>
         <div className="brief-form__row"><label>Servicio de interés<select value={form.service} onChange={(event) => setForm({ ...form, service: event.target.value })}>{["Story", "Video UGC", "Voiceover", "Collab", "Microinfluencer", "Trending videos", "Proyecto personalizado"].map((option) => <option key={option}>{option}</option>)}</select></label><label>Fecha estimada<input type="date" value={form.date} onChange={(event) => setForm({ ...form, date: event.target.value })} /></label></div>
         <label>Objetivo y detalles<textarea rows={3} value={form.details} onChange={(event) => setForm({ ...form, details: event.target.value })} placeholder="¿Qué te gustaría crear? ¿Qué objetivo tiene la campaña?" /></label>
+        <label>Enlaces de referencia<input type="url" value={form.reference} onChange={(event) => setForm({ ...form, reference: event.target.value })} placeholder="https://… (brief, producto, moodboard o campaña)" /></label>
         <button className="button button--dark brief-form__submit" type="submit">Enviar brief por WhatsApp <ArrowUpRight size={17} /></button>
         {submitted && <p className="form-feedback" role="status">Se abrió WhatsApp para que revises y envíes tu mensaje. La solicitud no se envía automáticamente.</p>}
         <p className="form-privacy">Tus datos se utilizan para responder esta solicitud. El formulario prepara un mensaje en WhatsApp; no almacena información en este sitio.</p>
