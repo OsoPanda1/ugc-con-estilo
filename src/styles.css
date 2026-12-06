@@ -1479,3 +1479,9 @@ body { overflow-x: clip; }
   .editorial-showcase__tile--experience { grid-column: 1; grid-row: 3; }
   .editorial-showcase__tile--campaign { grid-column: 2; grid-row: 3; }
 }
+
+/* Keep all five image tiles in distinct cells on desktop. */
+@media (min-width: 761px) {
+  .editorial-showcase__tile--experience { grid-column: 2; grid-row: 2; }
+  .editorial-showcase__tile--campaign { grid-column: 3; grid-row: 2; }
+}
