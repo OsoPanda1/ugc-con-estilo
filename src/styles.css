@@ -375,6 +375,7 @@ h1 em, h2 em { font-weight: 400; color: var(--rose-dark); }
 
 /* Discreet TAMV attribution at the foot of each primary page section. */
 section[id]::after {
+  grid-column: 1 / -1;
   content: "TECNOLOGÍA CREADA POR TAMV ONLINE NETWORK · ORGULLOSAMENTE REALMONTENSES";
   display: block;
   width: min(1240px, calc(100% - 72px));
