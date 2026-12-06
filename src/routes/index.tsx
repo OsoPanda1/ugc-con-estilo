@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
 const WHATSAPP = "525633440621";
 const EMAIL = "valeriabtru@gmail.com";
 const INSTAGRAM = "https://www.instagram.com/valeriabtru_oficial/";
-const nav = [["Portafolio", "#portafolio"], ["Servicios", "#servicios"], ["Marcas", "#marcas"], ["Tarifas", "#tarifas"], ["Contacto", "#contacto"]];
+const nav = [["Portafolio", "#portafolio"], ["Instagram", "#instagram"], ["Servicios", "#servicios"], ["Marcas", "#marcas"], ["Tarifas", "#tarifas"], ["Contacto", "#contacto"]];
 const works = [
   { img: p1.url, niche: "Belleza", format: "Muestra visual", title: "Belleza en la vida real", note: "Rutinas, descubrimientos y experiencias contadas desde una perspectiva cercana." },
   { img: p2.url, niche: "Lifestyle", format: "Muestra visual", title: "Detalles que cuentan", note: "Contenido visual pensado para mostrar el producto dentro de la vida cotidiana." },
@@ -126,6 +126,20 @@ function Index() {
         <div className="filter-bar" role="group" aria-label="Filtrar portafolio">{["Todos", ...Array.from(new Set(allWorks.map((work) => work.niche)))].map((item) => <button key={item} onClick={() => setFilter(item)} className={filter === item ? "filter-chip is-active" : "filter-chip"} aria-pressed={filter === item}>{item}<span>{item === "Todos" ? String(allWorks.length).padStart(2, "0") : String(allWorks.filter((work) => item === work.niche).length).padStart(2, "0")}</span></button>)}</div>
         <div className="work-grid">{shown.map((work, i) => <button className={"work-card work-card--" + i} key={work.title} onClick={() => setActiveWork(work)} aria-label={"Abrir muestra: " + work.title}><span className="work-card__image"><img src={work.img || p1.url} alt={"Muestra visual de contenido UGC: " + work.niche} loading="lazy" />{work.mediaType === "video" && <span className="work-card__index">VIDEO</span>}<span className="work-card__open"><ArrowUpRight size={21} /></span><span className="work-card__index">0{i + 1}</span></span><span className="work-card__meta"><span>{work.niche} <i>·</i> {work.format}</span><strong>{work.title}</strong><span className="work-card__view">Ver muestra <ArrowUpRight size={13} /></span></span></button>)}</div>
         <p className="portfolio-note"><span>PORTAFOLIO EN EVOLUCIÓN</span> Cada pieza se incorpora con contexto y cuidado. Los resultados de campaña, métricas y derechos de uso se publicarán únicamente cuando estén documentados y autorizados por la marca correspondiente.</p>
+        <p className="section-tamv-credit">TECNOLOGÍA CREADA POR TAMV ONLINE NETWORK · ORGULLOSAMENTE REALMONTENSES</p>
+      </section>
+
+      <section id="instagram" className="instagram-section section-wrap section-pad">
+        <div className="instagram-section__intro">
+          <SectionHeading kicker="03 — DESDE INSTAGRAM" title={<>El universo de Valeria,<br /><em>directo desde sus redes.</em></>} copy="Explora su perfil oficial para descubrir publicaciones, Reels, historias destacadas y colaboraciones recientes. El contenido visible depende de la disponibilidad y las condiciones de Instagram." />
+          <a className="button button--dark" href={INSTAGRAM} target="_blank" rel="noreferrer">Ver perfil completo <ArrowUpRight size={16} /></a>
+        </div>
+        <div className="instagram-section__frame">
+          <div className="instagram-section__bar"><span><Instagram size={17} /> @valeriabtru_oficial</span><span>PERFIL OFICIAL</span></div>
+          <iframe title="Perfil oficial de Instagram de Valeria Bautista" src="https://www.instagram.com/valeriabtru_oficial/embed" loading="lazy" allow="encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" />
+          <div className="instagram-section__fallback"><p>¿No se muestra la vista previa? Instagram puede requerir cookies, iniciar sesión o limitar las inserciones.</p><a href={INSTAGRAM} target="_blank" rel="noreferrer">Abrir Instagram <ArrowUpRight size={14} /></a></div>
+        </div>
+        <p className="instagram-section__note">La vista previa enlaza con la cuenta oficial. Para incorporar cada publicación como pieza nativa del portafolio —con imagen o vídeo, descripción, fecha y categoría— se necesita acceso autorizado al contenido original o una exportación de la cuenta.</p>
         <p className="section-tamv-credit">TECNOLOGÍA CREADA POR TAMV ONLINE NETWORK · ORGULLOSAMENTE REALMONTENSES</p>
       </section>
 
