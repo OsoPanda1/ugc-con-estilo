@@ -761,3 +761,88 @@ body { background: var(--paper); color: var(--charcoal); }
   .instagram-section__bar { padding: 14px; font-size: 9px; }
   .instagram-section__fallback { align-items: flex-start; flex-direction: column; padding: 14px; }
 }
+
+
+/* Final quality pass — use original uploaded assets and enforce readable contrast. */
+:root {
+  --vb-ink: #21121d;
+  --vb-ink-soft: #493442;
+  --vb-muted: #62505c;
+  --vb-pink: #c90062;
+  --vb-pink-deep: #9f004e;
+  --vb-paper: #fffafc;
+}
+html { scroll-behavior: smooth; }
+body { color: var(--vb-ink); }
+.hero { color: #fffafc; }
+.hero h1 { color: #fffafc; }
+.hero__lead { color: #eee1e9; }
+.hero__meta span, .hero__bottomline { color: #e1d0dc; }
+.hero__bottomline a { color: #fffafc; }
+.hero__image-frame { isolation: isolate; }
+.hero__image-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  image-rendering: auto;
+  filter: none;
+}
+.valeria-brand-visual {
+  width: min(calc(100% - 64px), 1320px);
+  margin-inline: auto;
+  padding: clamp(28px, 4vw, 56px) 0;
+}
+.valeria-brand-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: clamp(10px, 1.3vw, 20px);
+  box-shadow: 0 22px 58px #29132f16;
+}
+.instagram-section {
+  color: var(--vb-ink);
+  background: linear-gradient(145deg, #fff8fc 0%, #ffffff 56%, #f9eaf2 100%);
+}
+.instagram-section .section-heading h2 { color: var(--vb-ink); }
+.instagram-section .section-heading h2 em { color: var(--vb-pink-deep); }
+.instagram-section .section-heading > p,
+.instagram-section__note,
+.instagram-section__fallback p { color: var(--vb-muted); }
+.instagram-section__bar { color: #35212e; }
+.instagram-section__fallback a { color: var(--vb-pink-deep); }
+.instagram-section__frame { border-color: #e5cbd9; }
+.brand-strip { color: var(--vb-ink); }
+.brand-strip__intro span { color: var(--vb-pink-deep); }
+.brand-strip__intro p { color: var(--vb-ink-soft); font-size: 12px; line-height: 1.6; }
+.brand-word { color: #2b2028; }
+.pillars-section, .process-section { color: var(--vb-ink); }
+.pillars-intro, .pillars-grid p,
+.process-layout > div > p, .process-list p { color: var(--vb-muted); }
+.pillars-layout h2, .process-layout h2 { color: var(--vb-ink); }
+.pillars-layout h2 em { color: #a31b5b; }
+.process-layout h2 em { color: #713b81; }
+.site-footer { color: var(--vb-ink); }
+.site-footer__top > p { color: #523c4c; }
+.site-footer__bottom { color: #51404d; font-size: 10px; }
+.site-footer__signature > p { color: #51404d; }
+.site-footer__signature > p strong { color: #291323; }
+.section-tamv-credit { color: #574253; font-size: 10px; line-height: 1.7; letter-spacing: .12em; }
+.hero .section-tamv-credit { color: #e8d9e2; }
+.button--dark { color: #fff; background: linear-gradient(110deg, #b9005b, #e51d72 60%, #fa477f); }
+.button--dark:hover { color: #fff; background: linear-gradient(110deg, #960049, #c90e60 60%, #df2e6a); }
+.button--outline { color: #741343; border-color: #bd7b9e; }
+.text-link { color: #ffd5e8; }
+:where(a, button, input, select, textarea):focus-visible { outline: 3px solid #bd1767; outline-offset: 4px; }
+@media (max-width: 720px) {
+  .valeria-brand-visual { width: calc(100% - 32px); padding: 24px 0 30px; }
+  .valeria-brand-visual img { border-radius: 10px; }
+  .instagram-section__frame iframe { height: min(620px, 150vw); min-height: 460px; }
+  .instagram-section__bar { font-size: 10px; letter-spacing: .08em; }
+  .instagram-section__bar span:first-child { font-size: 12px; }
+  .section-tamv-credit { font-size: 9px; letter-spacing: .08em; }
+  .site-footer__bottom { font-size: 10px; }
+}
