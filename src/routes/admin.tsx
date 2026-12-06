@@ -109,7 +109,7 @@ function AdminPage() {
       const { data } = cms.storage.from("valeria-media").getPublicUrl(key);
       mediaUrl = data.publicUrl;
     }
-    if (!mediaUrl || !/^https:\/\//i.test(mediaUrl) || (posterUrl && !/^https:\/\//i.test(posterUrl))) { setBusy(false); setNotice("Añade una URL HTTPS válida para el contenido y la portada."); return; }
+    if (!mediaUrl || !/^https:\/\//i.test(mediaUrl) || (posterUrl && !/^https:\/\//i.test(posterUrl))) { if (uploadedKey) await cms.storage.from("valeria-media").remove([uploadedKey]); setBusy(false); setNotice("Añade una URL HTTPS válida para el contenido y la portada."); return; }
     const { error } = await cms.from("site_media").insert({
       title: title.trim(), category, media_type: kind, media_url: mediaUrl, poster_url: posterUrl,
       description: description.trim(), published, sort_order: items.length,
