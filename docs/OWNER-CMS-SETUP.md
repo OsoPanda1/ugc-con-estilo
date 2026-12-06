@@ -25,7 +25,7 @@ El panel está disponible en `/admin`. La cuenta propietaria autorizada en la ap
 
 ## 3. Estado de integración
 
-El panel puede iniciar sesión, administrar ajustes y registrar/subir medios una vez configurados Supabase y las tablas. La página pública existente todavía requiere conectarse a `site_settings` y `site_media` para reflejar automáticamente los cambios del CMS; esa sincronización es una tarea de integración separada y debe verificarse antes de anunciar edición pública instantánea. No se deben presentar datos de ejemplo como contenido real de Valeria.
+El panel puede iniciar sesión, administrar ajustes y registrar/subir medios una vez configurados Supabase y las tablas. La página pública ya consulta `site_settings` y `site_media` publicados cuando Supabase está configurado. Mientras no se configuren las credenciales, el SQL y la cuenta de Auth, usa el portafolio estático como respaldo. Valida el flujo completo de subida y publicación en una vista previa desplegada antes de producción. No se deben presentar datos de ejemplo como contenido real de Valeria.
 
 ## 4. Referencias de diseño investigadas
 
