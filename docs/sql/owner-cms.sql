@@ -23,6 +23,11 @@ create table if not exists public.site_media (
   updated_at timestamptz not null default now()
 );
 
+-- CREATE TABLE IF NOT EXISTS does not change constraints on an existing deployment.
+-- Recreate this constraint so previously provisioned CMS tables can accept audio too.
+alter table public.site_media drop constraint if exists site_media_media_type_check;
+alter table public.site_media add constraint site_media_media_type_check check (media_type in ('image','video','audio'));
+
 alter table public.site_settings enable row level security;
 alter table public.site_media enable row level security;
 
