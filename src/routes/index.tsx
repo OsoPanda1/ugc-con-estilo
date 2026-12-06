@@ -6,6 +6,7 @@ import p1 from "@/assets/p1.jpg.asset.json";
 import p2 from "@/assets/p2.jpg.asset.json";
 import p3 from "@/assets/p3.jpg.asset.json";
 import { cms, DEFAULT_SETTINGS, type PortfolioMedia, type SiteSettings } from "@/lib/cms-client";
+import { ValeriaBrand } from "@/components/ValeriaBrand";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -89,7 +90,7 @@ function Index() {
   return <div className="site-shell">
     <div className="announcement"><span>{cmsSettings.announcement}</span><a href="#contacto">Agenda una colaboración <ArrowUpRight size={13} /></a></div>
     <header className="site-header">
-      <a className="wordmark" href="#inicio" aria-label="Valeria Bautista, inicio"><span className="wordmark__monogram">VB<span>✳</span></span><span><strong>VALERIA BAUTISTA</strong><small>UGC · CONTENT STRATEGY</small></span></a>
+      <ValeriaBrand />
       <nav className={"main-nav" + (mobileMenu ? " main-nav--open" : "")} aria-label="Navegación principal">{nav.map(([label, href]) => <a key={href} href={href} onClick={() => setMobileMenu(false)}>{label}</a>)}</nav>
       <a className="header-cta" href="#contacto">Hablemos <ArrowUpRight size={15} /></a>
       <button className="menu-toggle" aria-label={mobileMenu ? "Cerrar menú" : "Abrir menú"} aria-expanded={mobileMenu} onClick={() => setMobileMenu(!mobileMenu)}>{mobileMenu ? <X /> : <Menu />}</button>
@@ -99,8 +100,8 @@ function Index() {
       <section id="inicio" className="hero section-wrap">
         <div className="hero__copy">
           <div className="hero__pretitle"><span className="status-dot" /> CONTENIDO QUE SE SIENTE, MARCAS QUE SE RECUERDAN</div>
-          <h1>Tu marca merece<br />una historia <em>real.</em></h1>
-          <p className="hero__lead">Creo contenido UGC que transforma productos, lugares y experiencias en historias cercanas. Una mirada fresca para marcas que quieren conectar con personas, no solo aparecer en pantalla.</p>
+          <h1>Tu marca merece<br />una historia <em>que se siente.</em></h1>
+          <p className="hero__lead">Creo contenido UGC y narrativas visuales que acercan marcas a personas reales. Ideas frescas, estética cuidada y estrategia para convertir cada experiencia en una historia que merece compartirse.</p>
           <div className="hero__actions"><a className="button button--dark" href="#portafolio">Explorar portafolio <ArrowDownRight size={17} /></a><a className="text-link" href="#contacto">Cotizar una campaña <ArrowUpRight size={15} /></a></div>
           <div className="hero__meta"><span><b>✳</b> Belleza & lifestyle</span><span><b>✳</b> Restaurantes & lugares</span><span><b>✳</b> CDMX</span></div>
         </div>
@@ -117,10 +118,10 @@ function Index() {
       <section className="brand-strip" aria-label="Marcas y colaboraciones"><div className="brand-strip__intro"><span>01 — EXPERIENCIA</span><p>Marcas y espacios con los que he colaborado</p></div><div className="brand-strip__logos">{brands.slice(0, 5).map(([brand], i) => <span key={brand} className={"brand-word brand-word--" + i}>{brand}</span>)}</div></section>
 
       <section id="portafolio" className="portfolio section-wrap section-pad">
-        <div className="portfolio__top"><SectionHeading kicker="02 — EL TRABAJO" title={<>Ideas que detienen<br />el scroll <em>con intención.</em></>} copy="Una selección visual de formatos y universos creativos. Explora por categoría y abre cada pieza para verla con más detalle."/><div className="portfolio__aside"><span className="outline-number">03</span><p>Formatos nativos.<br />Experiencias memorables.</p></div></div>
+        <div className="portfolio__top"><SectionHeading kicker="02 — EL TRABAJO" title={<>Ideas que detienen<br />el scroll <em>con intención.</em></>} copy="Una selección visual de formatos y universos creativos. Explora por categoría y abre cada pieza para verla con más detalle."/><div className="portfolio__aside"><span className="outline-number">{String(allWorks.length).padStart(2, "0")}</span><p>Formatos nativos.<br />Experiencias memorables.</p></div></div>
         <div className="filter-bar" role="group" aria-label="Filtrar portafolio">{["Todos", ...Array.from(new Set(allWorks.map((work) => work.niche)))].map((item) => <button key={item} onClick={() => setFilter(item)} className={filter === item ? "filter-chip is-active" : "filter-chip"} aria-pressed={filter === item}>{item}<span>{item === "Todos" ? String(allWorks.length).padStart(2, "0") : String(allWorks.filter((work) => item === work.niche).length).padStart(2, "0")}</span></button>)}</div>
         <div className="work-grid">{shown.map((work, i) => <button className={"work-card work-card--" + i} key={work.title} onClick={() => setActiveWork(work)} aria-label={"Abrir muestra: " + work.title}><span className="work-card__image"><img src={work.img || p1.url} alt={"Muestra visual de contenido UGC: " + work.niche} loading="lazy" />{work.mediaType === "video" && <span className="work-card__index">VIDEO</span>}<span className="work-card__open"><ArrowUpRight size={21} /></span><span className="work-card__index">0{i + 1}</span></span><span className="work-card__meta"><span>{work.niche} <i>·</i> {work.format}</span><strong>{work.title}</strong><span className="work-card__view">Ver muestra <ArrowUpRight size={13} /></span></span></button>)}</div>
-        <p className="portfolio-note"><span>NOTA DE PORTAFOLIO</span> Los archivos visuales disponibles son imágenes estáticas; todavía no hay videos reproducibles integrados en el repositorio. Los resultados de campaña, métricas y derechos de uso se incorporarán únicamente cuando estén documentados y autorizados por la marca correspondiente.</p>
+        <p className="portfolio-note"><span>PORTAFOLIO EN EVOLUCIÓN</span> Cada pieza se incorpora con contexto y cuidado. Los resultados de campaña, métricas y derechos de uso se publicarán únicamente cuando estén documentados y autorizados por la marca correspondiente.</p>
         <p className="section-tamv-credit">TECNOLOGÍA CREADA POR TAMV ONLINE NETWORK · ORGULLOSAMENTE REALMONTENSES</p>
       </section>
 
@@ -158,7 +159,7 @@ function Index() {
       </div></section>
     </main>
 
-    <footer className="site-footer"><div className="site-footer__top"><a className="wordmark wordmark--footer" href="#inicio"><span className="wordmark__monogram">VB<span>✳</span></span><span><strong>VALERIA BAUTISTA</strong><small>UGC · CONTENT STRATEGY</small></span></a><p>Historias reales. Conexiones que importan.</p><a href="#inicio" className="back-top">VOLVER ARRIBA ↑</a></div><div className="site-footer__bottom"><span>© {new Date().getFullYear()} Valeria Bautista · Sitio web oficial</span><span className="tamv-credit">Desarrollado con cariño para la mejor Creadora UGC & Estratega de Contenido en CDMX de TAMV ONLINE NETWORK — Anubis Villaseñor, CEO Fundador TAMV ONLINE</span><a href={cmsSettings.instagram_url || INSTAGRAM} target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={12} /></a></div><div className="site-footer__signature"><TamvSignature /><p>Tecnología creada por TAMV ONLINE NETWORK<br /><strong>Orgullosamente Realmontenses.</strong></p></div></footer>
+    <footer className="site-footer"><div className="site-footer__top"><ValeriaBrand footer /><p>Historias reales. Conexiones que importan.</p><a href="#inicio" className="back-top">VOLVER ARRIBA ↑</a></div><div className="site-footer__bottom"><span>© {new Date().getFullYear()} Valeria Bautista · Sitio web oficial</span><span className="tamv-credit">Desarrollado con cariño para la mejor Creadora UGC & Estratega de Contenido en CDMX de TAMV ONLINE NETWORK — Anubis Villaseñor, CEO Fundador TAMV ONLINE</span><a href={cmsSettings.instagram_url || INSTAGRAM} target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={12} /></a></div><div className="site-footer__signature"><TamvSignature /><p>Tecnología creada por TAMV ONLINE NETWORK<br /><strong>Orgullosamente Realmontenses.</strong></p></div></footer>
 
     {activeWork && <div className="work-modal" role="dialog" aria-modal="true" aria-label={activeWork.title} onMouseDown={(event) => { if (event.target === event.currentTarget) setActiveWork(null); }}><button className="work-modal__close" onClick={() => setActiveWork(null)} aria-label="Cerrar muestra"><X /></button><div className="work-modal__content">{activeWork.mediaType === "video" && activeWork.mediaUrl ? <video src={activeWork.mediaUrl} poster={activeWork.img || undefined} controls autoPlay playsInline /> : <img src={activeWork.img} alt={"Muestra visual: " + activeWork.title} />}<div><Eyebrow>{activeWork.niche} · {activeWork.format}</Eyebrow><h2>{activeWork.title}</h2><p>{activeWork.note}</p><p className="work-modal__disclaimer">Muestra visual de portafolio. El alcance, las condiciones de publicación y los derechos de uso se confirman en cada propuesta.</p><a className="button button--dark" href="#contacto" onClick={() => setActiveWork(null)}>Crear algo para mi marca <ArrowUpRight size={16} /></a></div></div></div>}
   </div>;
