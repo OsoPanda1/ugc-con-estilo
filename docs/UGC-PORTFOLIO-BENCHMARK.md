@@ -52,38 +52,28 @@ La lista combina portfolios citados en recopilaciones editoriales, herramientas 
 30. Isla Pedley — https://ugcwithisla.co.uk/
 
 ### B. Plataformas de portfolio y media kit
-21. Canva Websites — https://www.canva.com/websites/
-22. Notion Sites — https://www.notion.so/product/sites
-23. Beacons — https://beacons.ai/
-24. Passionfroot — https://www.passionfroot.me/
-25. Collabstr — https://collabstr.com/
-26. Squarespace — https://www.squarespace.com/
-27. Wix — https://www.wix.com/
-28. Hostinger Website Builder — https://www.hostinger.com/website-builder
-29. Adobe Portfolio — https://portfolio.adobe.com/
-30. Carrd — https://carrd.co/
-31. Copyfolio — https://copyfol.io/
-32. Ninefolio — https://ninefolio.com/
-33. Framekit — https://app.digisell.io/
-34. Linktree — https://linktr.ee/
-35. Stan Store — https://stan.store/
+31. Canva Websites — https://www.canva.com/websites/
+32. Notion Sites — https://www.notion.so/product/sites
+33. Beacons — https://beacons.ai/
+34. Passionfroot — https://www.passionfroot.me/
+35. Collabstr — https://collabstr.com/
+36. Squarespace — https://www.squarespace.com/
+37. Wix — https://www.wix.com/
+38. Hostinger Website Builder — https://www.hostinger.com/website-builder
+39. Adobe Portfolio — https://portfolio.adobe.com/
+40. Carrd — https://carrd.co/
 
 ### C. Marketplaces y creator marketing
-36. JoinBrands — https://joinbrands.com/
-37. Insense — https://insense.pro/
-38. Billo — https://billo.app/
-39. Trend / soona — https://soona.co/
-40. Cohley — https://www.cohley.com/
-41. Aspire — https://www.aspire.io/
-42. Creator.co — https://creator.co/
-43. GRIN — https://grin.co/
-44. Upfluence — https://www.upfluence.com/
-45. Modash — https://www.modash.io/
-46. Later Influence — https://later.com/influence/
-47. impact.com Creator — https://impact.com/
-48. TikTok One — https://www.tiktok.com/business/
-49. Instagram for Creators — https://creators.instagram.com/
-50. YouTube BrandConnect — https://www.youtube.com/creators/
+41. JoinBrands — https://joinbrands.com/
+42. Insense — https://insense.pro/
+43. Billo — https://billo.app/
+44. Trend / soona — https://soona.co/
+45. Cohley — https://www.cohley.com/
+46. Aspire — https://www.aspire.io/
+47. Creator.co — https://creator.co/
+48. GRIN — https://grin.co/
+49. Upfluence — https://www.upfluence.com/
+50. Modash — https://www.modash.io/
 
 ## Fuentes editoriales consultadas
 
