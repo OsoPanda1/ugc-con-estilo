@@ -246,9 +246,9 @@ h1 em, h2 em { font-weight: 400; color: var(--rose-dark); }
 .site-footer__signature > p { margin: 0; color: #89776e; font-size: 8px; line-height: 1.8; letter-spacing: .04em; }
 .site-footer__signature > p strong { color: #66544d; font-weight: 600; }
 .tamv-signature { display: inline-flex; align-items: center; gap: 8px; }
-.tamv-mark { position: relative; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #72645c; transform: rotate(45deg); color: #927080; }
-.tamv-mark__core { transform: rotate(-45deg); font-family: var(--serif); font-size: 19px; font-weight: 600; }
-.tamv-mark__spark { position: absolute; top: -7px; right: -7px; transform: rotate(-45deg); color: #9b6274; font-size: 12px; }
+.tamv-mark { position: relative; display: block; width: 64px; height: 64px; flex-shrink: 0; border: 1px solid #72645c; background: #171719 url('/tamv-logo.jpg') center / cover no-repeat; }
+.tamv-mark__core { display: none; }
+.tamv-mark__spark { display: none; }
 .tamv-signature__copy strong { display: block; font-family: var(--sans); font-size: 11px; letter-spacing: .2em; color: #3a302d; }
 .tamv-signature__copy strong i { font-style: normal; color: #9b6274; }
 .tamv-signature__copy small { display: block; margin-top: 4px; font-size: 6px; letter-spacing: .12em; color: #88776f; }
@@ -371,4 +371,120 @@ h1 em, h2 em { font-weight: 400; color: var(--rose-dark); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Brand direction: charcoal editorial base with rose and restrained lilac accents. */
+:root {
+  --background: #111113;
+  --foreground: #f7f1ed;
+  --paper: #111113;
+  --paper-deep: #1b191c;
+  --rose: #e8b9c8;
+  --lilac: #c8b9e8;
+  --charcoal: #282421;
+}
+body { background: #111113; color: #f7f1ed; }
+.site-header { color: #f7f1ed; background: #111113e8; border-bottom-color: #ffffff20; }
+.wordmark strong { color: #fff8f4; }
+.wordmark small, .main-nav a { color: #c7b9b4; }
+.header-cta { border-color: #ffffff45; color: #f7f1ed; }
+.header-cta:hover { background: #e8b9c8; color: #211a1d; border-color: #e8b9c8; }
+.hero { background: #111113; color: #f7f1ed; }
+.hero__pretitle, .hero__lead, .hero__meta span, .hero__bottomline { color: #c8bfba; }
+.hero__meta, .hero__bottomline { border-color: #ffffff25; }
+.hero h1, .section-heading h2, .work-card__meta strong, .pillars-layout h2, .process-layout h2, .pricing-intro h2 { color: #fff8f4; }
+.hero h1 em, .section-heading h2 em, .pillars-layout h2 em, .process-layout h2 em, .pricing-intro h2 em { color: #e8b9c8; }
+.hero__bottomline a { color: #d8cbd2; }
+.hero__orbit { color: #bba9c9; }
+.button--dark { background: #e8b9c8; color: #261d21; }
+.button--dark:hover { background: #f3d1dc; color: #261d21; }
+.text-link { color: #e8b9c8; border-bottom-color: #b47f91; }
+.text-link:hover { color: #d3c4f0; }
+.status-dot { background: #e8b9c8; box-shadow: 0 0 0 4px #e8b9c822; }
+.hero__meta b, .eyebrow { color: #e8b9c8; }
+.portfolio, .services, .brands-section, .pricing-section { background: #111113; color: #f7f1ed; }
+.section-heading > p, .portfolio__aside p, .work-card__view, .portfolio-note, .service-card p, .pricing-intro > p, .price-row__detail { color: #c4b7b1; }
+.portfolio__aside p { color: #c4b7b1; }
+.outline-number { -webkit-text-stroke-color: #c8b9e8; }
+.filter-bar { border-color: #ffffff20; }
+.filter-chip { border-color: #ffffff35; color: #e2d8d3; }
+.filter-chip span { color: #c8b9e8; }
+.filter-chip.is-active, .filter-chip:hover { background: #e8b9c8; color: #261d21; border-color: #e8b9c8; }
+.filter-chip.is-active span, .filter-chip:hover span { color: #5c3341; }
+.work-card__meta > span:first-child { color: #e8b9c8; }
+.work-card__view { color: #c5b8b2; }
+.portfolio-note { border-top-color: #ffffff2a; }
+.portfolio-note span { color: #e8b9c8; }
+.service-grid { border-top-color: #ffffff2a; border-left-color: #ffffff2a; }
+.service-card { border-right-color: #ffffff2a; border-bottom-color: #ffffff2a; background: #171619; }
+.service-card:hover { background: #242026; }
+.service-card__icon { border-color: #6d5260; color: #e8b9c8; }
+.service-card__bottom { border-top-color: #ffffff2a; }
+.service-card__bottom span { color: #e8b9c8; }
+.service-card__bottom a { background: #e8b9c8; color: #261d21; }
+.brands-section__head .section-heading h2 { color: #fff8f4; }
+.brands-count { color: #e8b9c8; }
+.brands-count small { color: #c4b7b1; }
+.brands-grid { border-top-color: #ffffff2a; border-left-color: #ffffff2a; }
+.brand-tile { background: #171619; border-right-color: #ffffff2a; border-bottom-color: #ffffff2a; }
+.brand-tile:hover { background: #272128; }
+.brand-tile__number { color: #d4c1f0; }
+.brand-tile strong { color: #fff8f4; }
+.brand-tile small { color: #c4b7b1; }
+.price-row { border-bottom-color: #ffffff2a; }
+.price-row__top { color: #c9b8b5; }
+.price-row h3 { color: #fff8f4; }
+.price-row__price { color: #e8b9c8; }
+.price-row__price small { color: #c4b7b1; }
+.price-row--featured { background: #211b20; border-left-color: #e8b9c8; }
+.price-badge { background: #e8b9c8; color: #402632; }
+.price-row > a { border-color: #ffffff50; color: #f7f1ed; }
+.price-row > a:hover { background: #e8b9c8; color: #261d21; }
+.pricing-footnote { border-top-color: #ffffff2a; color: #c4b7b1; }
+.pricing-footnote__asterisk { color: #e8b9c8; }
+.brand-strip { background: #f0eae5; color: #282421; border-color: #e5dbd4; }
+.manifesto { background: #211d22; }
+.manifesto h2 em { color: #e8b9c8; }
+.pillars-section { background: #ead7df; color: #282421; }
+.pillars-layout h2 { color: #282421; }
+.pillars-layout h2 em { color: #9e566d; }
+.pillars-intro, .pillars-grid p { color: #6f5e63; }
+.pillars-grid article { border-top-color: #d3b9c5; }
+.pillars-grid article > span { color: #9e566d; }
+.process-section { background: #e6d7e8; color: #282421; }
+.process-layout h2 { color: #282421; }
+.process-layout h2 em { color: #76588f; }
+.process-layout > div > p, .process-list p { color: #695b70; }
+.process-list li { border-top-color: #cdbdd3; }
+.process-list li > span, .process-list svg { color: #76588f; }
+.contact-section { background: #211d22; }
+.site-footer { background: #f0eae5; color: #282421; }
+.site-footer__top { border-bottom-color: #dbd0c9; }
+.site-footer__bottom { color: #8a7c74; }
+.tamv-signature__copy strong { color: #3a302d; }
+.work-modal__content { background: #f8f5f2; color: #282421; }
+.work-modal__content h2 { color: #282421; }
+.work-modal__content p { color: #766963; }
+@media (max-width: 720px) {
+  .main-nav { background: #171619; border-bottom-color: #ffffff2a; }
+  .main-nav a { color: #f7f1ed; border-bottom-color: #ffffff20; }
+  .hero__bottomline { color: #c8bfba; }
+}
+
+/* Explicit section credit avoids pseudo-element grid gaps and remains legible. */
+.section-tamv-credit {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 20px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #ffffff28;
+  color: #e8b9c8;
+  opacity: 1;
+  text-align: right;
+  font-size: 8px;
+  letter-spacing: .12em;
+  line-height: 1.7;
+}
+@media (max-width: 720px) {
+  .section-tamv-credit { margin-top: 16px; padding-top: 10px; font-size: 7px; letter-spacing: .06em; }
 }
