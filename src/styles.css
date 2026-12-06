@@ -1540,3 +1540,8 @@ body { overflow-x: clip; }
   .audio-cover { min-height:180px; }
 }
 @media(prefers-reduced-motion:reduce) { .feedback-card,.feedback-form-wrap { transition:none; } }
+
+
+.hero__brand-banner { display:block; width:min(340px,82%); height:auto; max-height:100px; object-fit:contain; object-position:left center; margin:0 0 clamp(18px,2.2vw,28px); filter:drop-shadow(0 8px 22px rgb(90 35 65 / 8%)); }
+.hero__copy h1 { max-width: 13ch; text-wrap:balance; }
+@media(max-width:760px) { .hero__brand-banner { width:min(300px,88%); max-height:82px; margin-bottom:20px; } .hero__copy h1 { max-width: 100%; } }
