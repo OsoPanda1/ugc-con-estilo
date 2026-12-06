@@ -45,10 +45,66 @@ const services = [
   ["06", "Voiceover", "Locución y narración para dar claridad, ritmo y personalidad a piezas audiovisuales.", "Voz para tu historia"],
 ];
 const prices = [
-  { name: "Story", price: "$300", suffix: "MXN", detail: "Historia para Instagram u otra activación acordada.", note: "Tarifa base" },
-  { name: "Video UGC", price: "$1,500", suffix: "MXN", detail: "Pieza de video para comunicar una experiencia o producto.", note: "Tarifa base", featured: true },
-  { name: "Voiceover", price: "$250", suffix: "MXN", detail: "Locución para una pieza; alcance y duración por confirmar.", note: "Tarifa base" },
-  { name: "Collab", price: "A cotizar", suffix: "", detail: "El presupuesto depende de entregables, producción, difusión y derechos de uso.", note: "Propuesta personalizada" },
+  {
+    name: "STORY Pack",
+    price: "$2,000",
+    suffix: "MXN",
+    note: "Paquete mensual",
+    detail: "Cinco historias para presentar un producto local, negocio o marca, con una publicación por semana durante el mes. La sexta historia se incluye de regalo.",
+    featured: false,
+    badge: "",
+    features: [
+      "5 historias durante el mes (1 por semana)",
+      "6.ª publicación de historias sin costo",
+      "Contenido sobre producto local, negocio o marca",
+      "Calendario de publicación acordado previamente",
+    ],
+  },
+  {
+    name: "Pack VB Premium",
+    price: "$2,500",
+    suffix: "MXN",
+    note: "Video + stories",
+    detail: "Una pieza de video para comunicar una experiencia o producto, acompañada de historias y una mención promocional.",
+    featured: false,
+    badge: "",
+    features: [
+      "1 video de experiencia o producto",
+      "4 historias para acompañar la campaña",
+      "Mención del cupón promocional Promo VB",
+      "El valor y las condiciones del descuento se acuerdan con la marca; para aplicarlo, el cliente menciona o presenta el cupón",
+    ],
+  },
+  {
+    name: "Pack Voiceover",
+    price: "$500–$3,000",
+    suffix: "MXN",
+    note: "Locución a medida",
+    detail: "Audio de locución estilo podcast para el marketing de un negocio, marca o producto. El alcance, la duración y el contenido específico se definen previamente con el cliente.",
+    featured: false,
+    badge: "",
+    features: [
+      "Locución en formato de audio con estilo podcast",
+      "Pensado para comunicar un negocio, marca o producto",
+      "Alcance, duración y contenido acordados antes de producir",
+      "Precio final según los requerimientos de la propuesta",
+    ],
+  },
+  {
+    name: "Pack Anual VB",
+    price: "$12,499",
+    suffix: "MXN / año",
+    note: "Suscripción anual",
+    detail: "Una presencia constante durante 12 meses. El precio corresponde al periodo anual completo, no a una mensualidad.",
+    featured: true,
+    badge: "MÁS VENDIDO",
+    features: [
+      "1 voiceover al mes · 12 durante el año",
+      "4 historias al mes · 48 durante el año",
+      "1 video al mes · 12 durante el año",
+      "Calendario y alcance coordinados previamente con la marca",
+    ],
+  },
 ];
 const pillars = [["Autenticidad", "Una voz cercana y natural."], ["Conexión emocional", "Historias que se sienten humanas."], ["Comunidad", "Contenido que invita a conversar."], ["Confianza", "Claridad en el mensaje y el proceso."], ["Diversidad creativa", "Distintos formatos y escenarios."], ["Alcance", "Piezas pensadas para cada plataforma."]];
 function Eyebrow({ children }: { children: React.ReactNode }) { return <p className="eyebrow">{children}</p>; }
@@ -63,7 +119,7 @@ function Index() {
   const [filter, setFilter] = useState("Todos");
   const [activeWork, setActiveWork] = useState<{ img: string; niche: string; format: string; title: string; note: string; mediaType?: "image" | "video" | "audio"; mediaUrl?: string } | null>(null);
   const [mobileMenu, setMobileMenu] = useState(false);
-  const [form, setForm] = useState({ name: "", brand: "", email: "", service: "Video UGC", date: "", details: "", reference: "" });
+  const [form, setForm] = useState({ name: "", brand: "", email: "", service: "Pack VB Premium", date: "", details: "", reference: "" });
   const [submitted, setSubmitted] = useState(false);
   const [reviews, setReviews] = useState<Array<{ id: string; client_name: string; brand_name: string | null; role: string | null; comment: string; rating: number }>>([]);
   const [reviewForm, setReviewForm] = useState({ client_name: "", brand_name: "", role: "", comment: "", rating: 5, consent: false });
@@ -258,7 +314,37 @@ function Index() {
 
       <section className="process-section"><div className="section-wrap process-layout"><div><Eyebrow>09 — CÓMO TRABAJAMOS</Eyebrow><h2>Un proceso claro.<br /><em>Una colaboración fluida.</em></h2><p>La coordinación y la claridad son parte de una buena experiencia creativa. Alineamos expectativas desde el primer mensaje.</p></div><ol className="process-list">{[["Brief", "Conocemos tu marca, audiencia, objetivo y entregables."], ["Propuesta", "Definimos formato, tiempos, presupuesto y derechos de uso."], ["Creación", "Desarrollamos el contenido según el concepto acordado."], ["Revisión", "Compartimos la pieza para revisión y ajustes pactados."], ["Entrega", "Entregamos los archivos y formatos definidos en la propuesta."]].map(([title, desc], i) => <li key={title}><span>0{i + 1}</span><div><h3>{title}</h3><p>{desc}</p></div><Check size={17} /></li>)}</ol></div></section>
 
-      <section id="tarifas" className="pricing-section section-wrap section-pad"><div className="pricing-intro"><Eyebrow>10 — TARIFAS BASE</Eyebrow><h2>Una buena idea<br />empieza con <em>claridad.</em></h2><p>Tarifas de referencia compartidas por Valeria. El presupuesto final puede variar según duración, entregables, producción, difusión, exclusividad y derechos de uso.</p><div className="pricing-footnote"><span className="pricing-footnote__asterisk">*</span><span>Los precios son tarifas base en pesos mexicanos. Confirma alcance y disponibilidad antes de contratar.</span></div></div><div className="pricing-list">{prices.map((price, i) => <article key={price.name} className={"price-row" + (price.featured ? " price-row--featured" : "")}><div className="price-row__top"><span>0{i + 1} / {price.note}</span>{price.featured && <span className="price-badge">VIDEO UGC</span>}</div><div className="price-row__main"><h3>{price.name}</h3><p className="price-row__price">{price.price}<small>{price.suffix}</small></p></div><p className="price-row__detail">{price.detail}</p><a href="#contacto" onClick={() => setForm((current) => ({ ...current, service: price.name }))} aria-label={"Solicitar información de " + price.name}><ArrowUpRight size={18} /></a></article>)}</div>
+      <section id="tarifas" className="pricing-section section-wrap section-pad">
+        <div className="pricing-intro">
+          <Eyebrow>10 — PACKS Y TARIFAS</Eyebrow>
+          <h2>Una buena idea<br />empieza con <em>claridad.</em></h2>
+          <p>Elige el formato para presentar tu producto, negocio o marca: historias, video, locución o una presencia creativa constante durante un año. El alcance y el calendario se acuerdan antes de iniciar.</p>
+          <div className="pricing-footnote">
+            <span className="pricing-footnote__asterisk">*</span>
+            <span>Importes en pesos mexicanos. El Pack Anual VB cuesta $12,499 MXN por el periodo completo de 12 meses; no es una tarifa mensual. Las condiciones de publicación se confirman con la marca.</span>
+          </div>
+        </div>
+        <div className="pricing-list">
+          {prices.map((price, i) => <article key={price.name} className={"price-card" + (price.featured ? " price-card--featured" : "")}>
+            <div className="price-card__top">
+              <span>{String(i + 1).padStart(2, "0")} / {price.note}</span>
+              {price.badge && <span className="price-badge">{price.badge}</span>}
+            </div>
+            <div className="price-card__main">
+              <div className="price-card__intro">
+                <h3>{price.name}</h3>
+                <p className="price-card__detail">{price.detail}</p>
+              </div>
+              <p className="price-card__price"><span>{price.price}</span><small>{price.suffix}</small></p>
+            </div>
+            <ul className="price-card__features">
+              {price.features.map((feature) => <li key={feature}><Check size={15} aria-hidden="true" /><span>{feature}</span></li>)}
+            </ul>
+            <a className="price-card__cta" href="#contacto" onClick={() => setForm((current) => ({ ...current, service: price.name }))} aria-label={"Solicitar información de " + price.name}>
+              Consultar paquete <ArrowUpRight size={18} />
+            </a>
+          </article>)}
+        </div>
         <p className="section-tamv-credit">TECNOLOGÍA CREADA POR TAMV ONLINE NETWORK · ORGULLOSAMENTE REALMONTENSES</p>
       </section>
 
@@ -267,7 +353,7 @@ function Index() {
         <label>Tu nombre *<input autoComplete="name" required value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} placeholder="Nombre y apellido" /></label>
         <label>Marca o agencia *<input autoComplete="organization" required value={form.brand} onChange={(event) => setForm({ ...form, brand: event.target.value })} placeholder="Nombre de tu marca" /></label>
         <label>Correo de contacto *<input type="email" autoComplete="email" required value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} placeholder="nombre@empresa.com" /></label>
-        <div className="brief-form__row"><label>Servicio de interés<select value={form.service} onChange={(event) => setForm({ ...form, service: event.target.value })}>{["Story", "Video UGC", "Voiceover", "Collab", "Microinfluencer", "Trending videos", "Proyecto personalizado"].map((option) => <option key={option}>{option}</option>)}</select></label><label>Fecha estimada<input type="date" value={form.date} onChange={(event) => setForm({ ...form, date: event.target.value })} /></label></div>
+        <div className="brief-form__row"><label>Servicio de interés<select value={form.service} onChange={(event) => setForm({ ...form, service: event.target.value })}>{["STORY Pack", "Pack VB Premium", "Pack Voiceover", "Pack Anual VB", "Collab & eventos", "Microinfluencer", "Trending videos", "Proyecto personalizado"].map((option) => <option key={option}>{option}</option>)}</select></label><label>Fecha estimada<input type="date" value={form.date} onChange={(event) => setForm({ ...form, date: event.target.value })} /></label></div>
         <label>Objetivo y detalles<textarea rows={3} value={form.details} onChange={(event) => setForm({ ...form, details: event.target.value })} placeholder="¿Qué te gustaría crear? ¿Qué objetivo tiene la campaña?" /></label>
         <label>Enlaces de referencia<input type="url" value={form.reference} onChange={(event) => setForm({ ...form, reference: event.target.value })} placeholder="https://… (brief, producto, moodboard o campaña)" /></label>
         <button className="button button--dark brief-form__submit" type="submit">Enviar brief por WhatsApp <ArrowUpRight size={17} /></button>
