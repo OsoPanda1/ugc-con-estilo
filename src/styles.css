@@ -565,3 +565,165 @@ body { background: #111113; color: #f7f1ed; }
     transition: none !important; transform: none !important;
   }
 }
+
+
+/* Expressive color direction — vivid editorial rose, electric berry and luminous lilac. */
+:root {
+  --background: oklch(0.988 0.012 345);
+  --foreground: oklch(0.205 0.055 310);
+  --card: oklch(0.998 0.004 350);
+  --card-foreground: oklch(0.205 0.055 310);
+  --primary: oklch(0.36 0.19 333);
+  --primary-foreground: oklch(0.99 0.008 350);
+  --secondary: oklch(0.95 0.045 330);
+  --secondary-foreground: oklch(0.27 0.09 320);
+  --muted: oklch(0.955 0.025 340);
+  --muted-foreground: oklch(0.48 0.055 320);
+  --accent: oklch(0.69 0.25 350);
+  --accent-foreground: oklch(0.99 0.008 350);
+  --gold: oklch(0.62 0.22 350);
+  --ink: oklch(0.23 0.08 310);
+  --ink-foreground: oklch(0.99 0.008 350);
+  --border: oklch(0.88 0.045 340);
+  --input: oklch(0.86 0.05 340);
+  --ring: oklch(0.62 0.22 350);
+  --paper: #fff8fc;
+  --paper-deep: #f6eafa;
+  --rose: #ff75ae;
+  --rose-dark: #c21868;
+  --charcoal: #29132f;
+  --berry: #d90072;
+  --electric-coral: #ff4f79;
+  --lilac: #b8a0ff;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
+}
+body { background: var(--paper); color: var(--charcoal); }
+::selection { background: #ff4f99; color: #fff; }
+.announcement {
+  background: linear-gradient(100deg, #29132f 0%, #4b164c 48%, #85124e 100%);
+  color: #fff7fc;
+}
+.announcement a { color: #ff9dc9; }
+.site-header {
+  background: color-mix(in srgb, #fff8fc 86%, transparent);
+  border-bottom-color: #e8c9dc;
+  box-shadow: 0 8px 30px #6c164b08;
+}
+.valeria-brand__wording strong span { color: #d90072; }
+.valeria-brand__wording small { color: #8e5877; }
+.hero {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 83% 22%, #f7c8e8 0%, #f7c8e800 35%),
+    radial-gradient(ellipse at 55% 100%, #e6d9ff 0%, #e6d9ff00 43%),
+    linear-gradient(120deg, #fff9fc 0%, #fff5fa 52%, #f6efff 100%);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: clamp(250px, 36vw, 520px);
+  aspect-ratio: 1;
+  right: -9%;
+  top: 4%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff4f9b30, #9c68ff1c 65%, #ffc0d000);
+  filter: blur(2px);
+  pointer-events: none;
+}
+.hero__pretitle, .eyebrow { color: #a21c68; }
+.hero__pretitle::before, .eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 25px;
+  height: 2px;
+  background: linear-gradient(90deg, #ff4f79, #d90072);
+}
+.hero h1 em, .section-heading h2 em, .pricing-intro h2 em, .contact-copy h2 em {
+  color: #d90072;
+  text-decoration-color: #ff4f79;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+}
+.hero__lead { color: #68506a; }
+.hero__image-frame {
+  background: #f4d5e8;
+  border-radius: 48% 48% 12px 12px;
+  box-shadow: 0 28px 75px #a21c6828, 0 0 0 1px #ffffffb0;
+}
+.hero__image-frame img { filter: saturate(1.08) contrast(1.025); }
+.hero__image-frame::before { border-color: #fff9; }
+.hero__floating {
+  border-color: #f0c3dc;
+  box-shadow: 0 18px 45px #5c16451a;
+}
+.hero__floating--top svg, .hero__floating--bottom svg { color: #d90072; }
+.hero__orbit { color: #a24d80; }
+.hero__meta { border-top-color: #e9c9df; }
+.hero__meta span { color: #755574; }
+.hero__meta b { color: #d90072; }
+.hero__bottomline { border-top-color: #e9c9df; color: #8d6383; }
+.button--dark {
+  background: linear-gradient(110deg, #d90072 0%, #ed286c 58%, #ff4f79 100%);
+  color: white;
+  box-shadow: 0 9px 26px #d9007230;
+}
+.button--dark:hover {
+  background: linear-gradient(110deg, #b80061 0%, #d91d64 58%, #ed3d70 100%);
+  box-shadow: 0 13px 30px #d9007240;
+}
+.button--outline { border-color: #d9a2c3; color: #772052; }
+.button--outline:hover { border-color: #d90072; background: #ffe7f3; }
+.section-heading > p { color: #705b70; }
+.filter-chip { border-color: #e4c5da; color: #78556f; }
+.filter-chip.is-active, .filter-chip:hover {
+  background: linear-gradient(110deg, #40133e, #79164f);
+  border-color: #79164f;
+  color: white;
+}
+.filter-chip.is-active span, .filter-chip:hover span { color: #ff9ecb; }
+.work-card__image { background: #f3d8e9; }
+.work-card__image img { filter: saturate(1.02) contrast(1.02); }
+.work-card__meta > span:first-child { color: #d0006d; }
+.work-card__open { background: #fff3fa; color: #7b164e; }
+.service-card { border-color: #ead1e0; }
+.service-card:hover { background: linear-gradient(145deg, #fff0f8, #f3eaff); }
+.service-card__number, .service-card__icon { color: #d0006d; }
+.service-card__icon { border-color: #efbad7; background: #fff6fb; }
+.service-card__bottom { border-top-color: #ead1e0; }
+.service-card__bottom span { color: #c21868; }
+.service-card__bottom a { background: linear-gradient(135deg, #d90072, #ff4f79); }
+.brand-tile { background: #fffafd; border-color: #ead1e0; }
+.brand-tile:hover { background: #ffeaf5; }
+.brand-tile__number { color: #d90072; }
+.pricing-intro > p { color: #705b70; }
+.price-row { border-bottom-color: #e6cddd; }
+.price-row--featured {
+  background: linear-gradient(110deg, #fff0f8, #f0e9ff);
+  border-left: 3px solid #d90072;
+}
+.price-row--featured .price-row__price { color: #c21868; }
+.price-row > a { border-color: #e4bfd6; color: #7a2056; }
+.price-row > a:hover { background: #d90072; color: white; }
+.contact-section, .contact { background-color: #29132f; }
+.contact-copy .eyebrow { color: #ff9dc9; }
+.contact-copy h2 em { color: #ff80b8; text-decoration-color: #ff4f79; }
+.contact-copy > p { color: #e0c7dc; }
+.brief-form { border: 1px solid #f3c7df; box-shadow: 0 24px 70px #13081745; }
+.brief-form input:focus, .brief-form textarea:focus { border-color: #d90072; box-shadow: 0 0 0 3px #d900721c; }
+.site-footer { background: linear-gradient(115deg, #f6eafa, #fff0f7 65%, #fce5ef); }
+.site-footer__top, .site-footer__signature { border-color: #e6c7dc; }
+.site-footer__top > p { color: #74496d; }
+.site-footer__bottom { color: #805f7b; }
+.site-footer__signature > p { color: #805b77; }
+.site-footer__signature > p strong { color: #4b1944; }
+@media (max-width: 720px) {
+  .hero { background:
+    radial-gradient(ellipse at 95% 12%, #f7c8e8 0%, #f7c8e800 36%),
+    linear-gradient(145deg, #fff9fc, #f8f0ff); }
+  .hero::before { width: 280px; right: -36%; top: 18%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__image-frame:hover img { transform: none; }
+}
