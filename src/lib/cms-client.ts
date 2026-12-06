@@ -14,7 +14,7 @@ export type PortfolioMedia = {
   id: string;
   title: string;
   category: string;
-  media_type: "image" | "video";
+  media_type: "image" | "video" | "audio";
   media_url: string;
   poster_url: string | null;
   description: string;
