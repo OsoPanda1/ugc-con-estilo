@@ -1,5 +1,3 @@
-import { Link } from "@tanstack/react-router";
-
 type ValeriaBrandProps = { footer?: boolean; compact?: boolean; linked?: boolean };
 
 export function ValeriaBrand({ footer = false, compact = false, linked = true }: ValeriaBrandProps) {
