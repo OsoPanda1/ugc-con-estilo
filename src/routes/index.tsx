@@ -22,7 +22,6 @@ export const Route = createFileRoute("/")({
 const WHATSAPP = "525633440621";
 const EMAIL = "valeriabtru@gmail.com";
 const INSTAGRAM = "https://www.instagram.com/valeriabtru_oficial/";
-const waLink = (message: string) => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(message);
 const nav = [["Portafolio", "#portafolio"], ["Servicios", "#servicios"], ["Marcas", "#marcas"], ["Tarifas", "#tarifas"], ["Contacto", "#contacto"]];
 const works = [
   { img: p1.url, niche: "Belleza", format: "Muestra visual", title: "Belleza en la vida real", note: "Rutinas, descubrimientos y experiencias contadas desde una perspectiva cercana." },
