@@ -106,7 +106,7 @@ function Index() {
           <div className="hero__meta"><span><b>✳</b> Belleza & lifestyle</span><span><b>✳</b> Restaurantes & lugares</span><span><b>✳</b> CDMX</span></div>
         </div>
         <div className="hero__visual">
-          <div className="hero__image-frame"><img src="/valeria-portrait.svg" alt="Retrato de Valeria Bautista para su portafolio profesional UGC" fetchPriority="high" /><div className="hero__image-overlay"><span>CREATIVIDAD CON INTENCIÓN</span><span>CDMX · MÉXICO</span></div></div>
+          <div className="hero__image-frame"><img src={portrait.url} alt="Retrato original de Valeria Bautista para su portafolio profesional UGC" fetchPriority="high" decoding="async" /><div className="hero__image-overlay"><span>CREATIVIDAD CON INTENCIÓN</span><span>CDMX · MÉXICO</span></div></div>
           <div className="hero__floating hero__floating--top"><Sparkles size={16} /><span>Historias auténticas<br /><b>con intención de marca</b></span></div>
           <div className="hero__floating hero__floating--bottom"><span className="floating-index">01 / 06</span><span>Una idea.<br /><b>Muchas formas de conectar.</b></span><ArrowUpRight size={19} /></div>
           <div className="hero__orbit" aria-hidden="true">UGC · STORYTELLING · EXPERIENCIAS · </div>
@@ -116,7 +116,7 @@ function Index() {
       </section>
 
       <section className="valeria-brand-visual section-wrap" aria-label="Identidad visual de Valeria Bautista">
-        <img src="/valeria-brand-banner.svg" alt="Valeria Bautista, UGC Creator y estratega de contenido en CDMX. Videos UGC, historias estratégicas, colaboraciones de marca, voiceover, microinfluencer y videos de tendencia." loading="lazy" />
+        <img src={p1.url} alt="Composición original de marca Valeria Bautista: UGC Creator y estratega de contenido en CDMX" loading="lazy" decoding="async" />
       </section>
 
       <section className="brand-strip" aria-label="Marcas y colaboraciones"><div className="brand-strip__intro"><span>01 — EXPERIENCIA</span><p>Marcas y espacios con los que he colaborado</p></div><div className="brand-strip__logos">{brands.slice(0, 5).map(([brand], i) => <span key={brand} className={"brand-word brand-word--" + i}>{brand}</span>)}</div></section>
