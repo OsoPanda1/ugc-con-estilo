@@ -94,6 +94,7 @@ function Index() {
           <div className="hero__orbit" aria-hidden="true">UGC · STORYTELLING · EXPERIENCIAS · </div>
         </div>
         <div className="hero__bottomline"><span>CREATIVIDAD NATIVA PARA REDES SOCIALES</span><a href="#portafolio">Desliza para descubrir <ChevronDown size={15} /></a></div>
+        <p className="section-tamv-credit">TECNOLOGÍA CREADA POR TAMV ONLINE NETWORK · ORGULLOSAMENTE REALMONTENSES</p>
       </section>
 
       <section className="brand-strip" aria-label="Marcas y colaboraciones"><div className="brand-strip__intro"><span>01 — EXPERIENCIA</span><p>Marcas y espacios con los que he colaborado</p></div><div className="brand-strip__logos">{brands.slice(0, 5).map(([brand], i) => <span key={brand} className={"brand-word brand-word--" + i}>{brand}</span>)}</div></section>
@@ -103,6 +104,7 @@ function Index() {
         <div className="filter-bar" role="group" aria-label="Filtrar portafolio">{["Todos", "Belleza", "Lifestyle", "Restaurantes"].map((item) => <button key={item} onClick={() => setFilter(item)} className={filter === item ? "filter-chip is-active" : "filter-chip"} aria-pressed={filter === item}>{item}<span>{item === "Todos" ? "03" : "01"}</span></button>)}</div>
         <div className="work-grid">{shown.map((work, i) => <button className={"work-card work-card--" + i} key={work.title} onClick={() => setActiveWork(work)} aria-label={"Abrir muestra: " + work.title}><span className="work-card__image"><img src={work.img} alt={"Muestra visual de contenido UGC: " + work.niche} loading="lazy" /><span className="work-card__open"><ArrowUpRight size={21} /></span><span className="work-card__index">0{i + 1}</span></span><span className="work-card__meta"><span>{work.niche} <i>·</i> {work.format}</span><strong>{work.title}</strong><span className="work-card__view">Ver muestra <ArrowUpRight size={13} /></span></span></button>)}</div>
         <p className="portfolio-note"><span>NOTA DE PORTAFOLIO</span> Los archivos visuales disponibles son imágenes estáticas; todavía no hay videos reproducibles integrados en el repositorio. Los resultados de campaña, métricas y derechos de uso se incorporarán únicamente cuando estén documentados y autorizados por la marca correspondiente.</p>
+        <p className="section-tamv-credit">TECNOLOGÍA CREADA POR TAMV ONLINE NETWORK · ORGULLOSAMENTE REALMONTENSES</p>
       </section>
 
       <section className="manifesto"><div className="manifesto__inner section-wrap"><Eyebrow>UNA FILOSOFÍA DE CONTENIDO</Eyebrow><h2>No se trata solo de<br />mostrar un producto.<br /><em>Se trata de hacer sentir algo.</em></h2><div className="manifesto__footer"><span>CREATIVIDAD HUMANA · NARRATIVA SOCIAL</span><p>Autenticidad primero. Estrategia siempre.</p></div></div><span className="manifesto__decor" aria-hidden="true">REAL<br />STORIES</span></section>
@@ -128,7 +130,9 @@ function Index() {
         <button className="button button--dark brief-form__submit" type="submit">Enviar brief por WhatsApp <ArrowUpRight size={17} /></button>
         {submitted && <p className="form-feedback" role="status">Se abrió WhatsApp para que revises y envíes tu mensaje. La solicitud no se envía automáticamente.</p>}
         <p className="form-privacy">Tus datos se utilizan para responder esta solicitud. El formulario prepara un mensaje en WhatsApp; no almacena información en este sitio.</p>
-      </form></div></section>
+      </form>
+      <p className="section-tamv-credit">TECNOLOGÍA CREADA POR TAMV ONLINE NETWORK · ORGULLOSAMENTE REALMONTENSES</p>
+      </div></section>
     </main>
 
     <footer className="site-footer"><div className="site-footer__top"><a className="wordmark wordmark--footer" href="#inicio"><span className="wordmark__monogram">VB<span>✳</span></span><span><strong>VALERIA BAUTISTA</strong><small>UGC · CONTENT STRATEGY</small></span></a><p>Historias reales. Conexiones que importan.</p><a href="#inicio" className="back-top">VOLVER ARRIBA ↑</a></div><div className="site-footer__bottom"><span>© {new Date().getFullYear()} Valeria Bautista · Sitio web oficial</span><span className="tamv-credit">Desarrollado con cariño para la mejor Creadora UGC & Estratega de Contenido en CDMX de TAMV ONLINE NETWORK — Anubis Villaseñor, CEO Fundador TAMV ONLINE</span><a href={INSTAGRAM} target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={12} /></a></div><div className="site-footer__signature"><TamvSignature /><p>Tecnología creada por TAMV ONLINE NETWORK<br /><strong>Orgullosamente Realmontenses.</strong></p></div></footer>
