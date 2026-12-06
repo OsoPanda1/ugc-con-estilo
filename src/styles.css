@@ -1299,3 +1299,50 @@ body { overflow-x: clip; }
   .button::before, .work-card__open::before, .filter-chip::before { animation: none !important; }
   .work-card:hover .work-card__image, .social-showcase__visual:hover, .service-card:hover, .brand-tile:hover, .pillars-grid article:hover { transform: none; }
 }
+
+
+/* Final visual QA corrections: valid responsive sizing, real section hooks and keyboard states. */
+:root { --vb-section-width: 1200px; }
+@media (max-width: 1050px) {
+  .section-wrap { width: min(1200px, calc(100% - 48px)); }
+}
+@media (max-width: 760px) {
+  .section-wrap { width: calc(100% - 36px); }
+}
+.services::before,
+.services-section::before,
+.portfolio::before,
+.brands-section::before,
+.pricing-section::before,
+.manifesto::before,
+.process-section::before {
+  content: "";
+  pointer-events: none;
+}
+.work-card:focus-visible,
+.main-nav a:focus-visible,
+.header-cta:focus-visible,
+.text-link:focus-visible,
+.social-showcase__cta:focus-visible,
+.brand-tile:focus-visible,
+.service-card a:focus-visible {
+  outline: 2px solid var(--vb-metal-violet);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.hero__image-frame img,
+.work-card__image img,
+.social-showcase__visual img,
+.valeria-brand-visual img {
+  max-width: 100%;
+}
+@media (hover: none) {
+  .work-card:hover .work-card__image,
+  .social-showcase__visual:hover,
+  .service-card:hover,
+  .brand-tile:hover,
+  .pillars-grid article:hover {
+    transform: none;
+    box-shadow: inherit;
+  }
+}
