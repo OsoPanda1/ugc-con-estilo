@@ -246,9 +246,9 @@ h1 em, h2 em { font-weight: 400; color: var(--rose-dark); }
 .site-footer__signature > p { margin: 0; color: #89776e; font-size: 8px; line-height: 1.8; letter-spacing: .04em; }
 .site-footer__signature > p strong { color: #66544d; font-weight: 600; }
 .tamv-signature { display: inline-flex; align-items: center; gap: 8px; }
-.tamv-mark { position: relative; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #72645c; transform: rotate(45deg); color: #927080; }
-.tamv-mark__core { transform: rotate(-45deg); font-family: var(--serif); font-size: 19px; font-weight: 600; }
-.tamv-mark__spark { position: absolute; top: -7px; right: -7px; transform: rotate(-45deg); color: #9b6274; font-size: 12px; }
+.tamv-mark { position: relative; display: block; width: 64px; height: 64px; flex-shrink: 0; border: 1px solid #72645c; background: #171719 url('/tamv-logo.jpg') center / cover no-repeat; }
+.tamv-mark__core { display: none; }
+.tamv-mark__spark { display: none; }
 .tamv-signature__copy strong { display: block; font-family: var(--sans); font-size: 11px; letter-spacing: .2em; color: #3a302d; }
 .tamv-signature__copy strong i { font-style: normal; color: #9b6274; }
 .tamv-signature__copy small { display: block; margin-top: 4px; font-size: 6px; letter-spacing: .12em; color: #88776f; }
