@@ -24,9 +24,9 @@ const INSTAGRAM = "https://www.instagram.com/valeriabtru_oficial/";
 const waLink = (message: string) => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(message);
 const nav = [["Portafolio", "#portafolio"], ["Servicios", "#servicios"], ["Marcas", "#marcas"], ["Tarifas", "#tarifas"], ["Contacto", "#contacto"]];
 const works = [
-  { img: p1.url, niche: "Belleza", format: "Video UGC", title: "Belleza en la vida real", note: "Rutinas, descubrimientos y experiencias contadas desde una perspectiva cercana." },
-  { img: p2.url, niche: "Lifestyle", format: "Producto & retail", title: "Detalles que cuentan", note: "Contenido visual pensado para mostrar el producto dentro de la vida cotidiana." },
-  { img: p3.url, niche: "Restaurantes", format: "Experiencia local", title: "Un lugar para descubrir", note: "Experiencias gastronómicas y lugares de la Ciudad de México." },
+  { img: p1.url, niche: "Belleza", format: "Muestra visual", title: "Belleza en la vida real", note: "Rutinas, descubrimientos y experiencias contadas desde una perspectiva cercana." },
+  { img: p2.url, niche: "Lifestyle", format: "Muestra visual", title: "Detalles que cuentan", note: "Contenido visual pensado para mostrar el producto dentro de la vida cotidiana." },
+  { img: p3.url, niche: "Restaurantes", format: "Muestra visual", title: "Un lugar para descubrir", note: "Experiencias gastronómicas y lugares de la Ciudad de México." },
 ];
 const brands = [
   ["api", "by mímico"], ["vainila", "Health & green bar"], ["A&K BEAUTY CENTER", "Colaboración registrada"], ["Felibert & Loza", "Advanced Dentistry"],
@@ -102,7 +102,7 @@ function Index() {
         <div className="portfolio__top"><SectionHeading kicker="02 — EL TRABAJO" title={<>Ideas que detienen<br />el scroll <em>con intención.</em></>} copy="Una selección visual de formatos y universos creativos. Explora por categoría y abre cada pieza para verla con más detalle."/><div className="portfolio__aside"><span className="outline-number">03</span><p>Formatos nativos.<br />Experiencias memorables.</p></div></div>
         <div className="filter-bar" role="group" aria-label="Filtrar portafolio">{["Todos", "Belleza", "Lifestyle", "Restaurantes"].map((item) => <button key={item} onClick={() => setFilter(item)} className={filter === item ? "filter-chip is-active" : "filter-chip"} aria-pressed={filter === item}>{item}<span>{item === "Todos" ? "03" : "01"}</span></button>)}</div>
         <div className="work-grid">{shown.map((work, i) => <button className={"work-card work-card--" + i} key={work.title} onClick={() => setActiveWork(work)} aria-label={"Abrir muestra: " + work.title}><span className="work-card__image"><img src={work.img} alt={"Muestra visual de contenido UGC: " + work.niche} loading="lazy" /><span className="work-card__open"><ArrowUpRight size={21} /></span><span className="work-card__index">0{i + 1}</span></span><span className="work-card__meta"><span>{work.niche} <i>·</i> {work.format}</span><strong>{work.title}</strong><span className="work-card__view">Ver muestra <ArrowUpRight size={13} /></span></span></button>)}</div>
-        <p className="portfolio-note"><span>NOTA DE PORTAFOLIO</span> Las piezas se presentan como muestras creativas. Los resultados de campaña, métricas de rendimiento y derechos de uso se incorporarán únicamente cuando estén documentados y autorizados por la marca correspondiente.</p>
+        <p className="portfolio-note"><span>NOTA DE PORTAFOLIO</span> Los archivos visuales disponibles son imágenes estáticas; todavía no hay videos reproducibles integrados en el repositorio. Los resultados de campaña, métricas y derechos de uso se incorporarán únicamente cuando estén documentados y autorizados por la marca correspondiente.</p>
       </section>
 
       <section className="manifesto"><div className="manifesto__inner section-wrap"><Eyebrow>UNA FILOSOFÍA DE CONTENIDO</Eyebrow><h2>No se trata solo de<br />mostrar un producto.<br /><em>Se trata de hacer sentir algo.</em></h2><div className="manifesto__footer"><span>CREATIVIDAD HUMANA · NARRATIVA SOCIAL</span><p>Autenticidad primero. Estrategia siempre.</p></div></div><span className="manifesto__decor" aria-hidden="true">REAL<br />STORIES</span></section>
