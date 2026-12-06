@@ -727,3 +727,16 @@ body { background: var(--paper); color: var(--charcoal); }
 @media (prefers-reduced-motion: reduce) {
   .hero__image-frame:hover img { transform: none; }
 }
+
+/* Supplied Valeria assets: portrait-first hero and branded campaign visual. */
+.hero__image-frame img { object-position: center 31%; filter: saturate(1.08) contrast(1.035); }
+.hero__image-frame { background: #f4d7e5; }
+.valeria-brand-visual { width: min(100% - 48px, 1320px); margin: 0 auto; padding: clamp(20px, 4vw, 52px) 0; }
+.valeria-brand-visual img {
+  display: block; width: 100%; height: auto; aspect-ratio: 420 / 236; object-fit: contain;
+  border-radius: 18px; box-shadow: 0 26px 80px #29132f20, 0 0 0 1px #d900721c;
+}
+@media (max-width: 720px) {
+  .valeria-brand-visual { width: calc(100% - 28px); padding: 22px 0 30px; }
+  .valeria-brand-visual img { border-radius: 10px; box-shadow: 0 14px 38px #29132f18; }
+}
