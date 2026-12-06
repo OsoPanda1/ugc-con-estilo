@@ -62,7 +62,7 @@ function Index() {
   const [submitted, setSubmitted] = useState(false);
   const shown = filter === "Todos" ? works : works.filter((work) => work.niche === filter);
   const message = "Hola Valeria. Soy " + form.name + ", de " + form.brand + ". Mi correo es " + form.email + ". Me interesa: " + form.service + ". Fecha estimada: " + (form.date || "Por definir") + ". Detalles: " + (form.details || "Me gustaría conversar sobre la propuesta.");
-  const ready = form.name.trim() && form.brand.trim() && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(form.email);
+  const ready = form.name.trim() && form.brand.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { setActiveWork(null); setMobileMenu(false); } };
     window.addEventListener("keydown", onKey);
