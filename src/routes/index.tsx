@@ -207,6 +207,7 @@ function Index() {
     "Referencias: " + (form.reference.trim() || "No compartidas"),
   ].join("\n");
   const contactPhone = normalizeWhatsAppNumber(cmsSettings.contact_whatsapp || WHATSAPP);
+  const directWhatsAppUrl = buildWhatsAppUrl(contactPhone) || "#contacto";
   const preparedBriefUrl = buildWhatsAppUrl(contactPhone, message);
   const ready =
     form.name.trim() && form.brand.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email);
@@ -1144,7 +1145,7 @@ function Index() {
               </p>
               <div className="contact-direct">
                 <a
-                  href={"https://wa.me/" + (cmsSettings.contact_whatsapp || WHATSAPP)}
+                  href={directWhatsAppUrl}
                   target="_blank"
                   rel="noreferrer"
                 >
