@@ -2357,3 +2357,411 @@ body { font-size: 15px; }
   .process-section::after,
   .manifesto::after { animation: none !important; }
 }
+
+
+/* --------------------------------------------------------------------------
+   ABOUT / SOBRE MÍ — executive UGC positioning, authentic creator photography
+   and luminous pearl monogram for the deep-black brand system.
+   -------------------------------------------------------------------------- */
+.ugc-page-hero__watermark {
+  z-index: 0;
+  color: transparent;
+  background-image: linear-gradient(
+    118deg,
+    #fffefa 0%,
+    #f5eff7 19%,
+    #d9d6e4 34%,
+    #fffefa 46%,
+    #f4d9e8 61%,
+    #faf7ff 75%,
+    #c9c9d7 88%,
+    #fffefa 100%
+  );
+  background-size: 230% 230%;
+  background-position: 0% 50%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px rgb(255 252 255 / 32%);
+  opacity: .44;
+  filter: drop-shadow(0 0 20px rgb(248 239 251 / 10%));
+  animation: vb-pearl-sheen 9s ease-in-out infinite alternate;
+}
+@keyframes vb-pearl-sheen {
+  0% { background-position: 0% 35%; opacity: .34; filter: drop-shadow(0 0 13px rgb(248 239 251 / 7%)); }
+  50% { background-position: 52% 52%; opacity: .47; }
+  100% { background-position: 100% 65%; opacity: .4; filter: drop-shadow(0 0 27px rgb(248 239 251 / 14%)); }
+}
+.ugc-page-hero__watermark::selection { -webkit-text-fill-color: transparent; }
+
+.ugc-about-profile-section { overflow: clip; }
+.ugc-about-profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+  align-items: center;
+  gap: clamp(34px, 5.6vw, 78px);
+}
+.ugc-about-photo-composition {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.13fr) minmax(115px, .7fr);
+  grid-template-rows: repeat(2, minmax(185px, 235px));
+  gap: 13px;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgb(255 143 193 / 11%), transparent 50%),
+    linear-gradient(145deg, #151219, #09090d 75%);
+  box-shadow: 0 30px 78px rgb(0 0 0 / 38%), inset 0 1px 0 rgb(255 255 255 / 8%);
+  perspective: 1300px;
+}
+.ugc-about-photo-composition::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgb(255 254 250 / 68%), rgb(255 143 193 / 32%) 36%, rgb(201 201 215 / 32%) 68%, rgb(255 254 250 / 55%));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.ugc-about-photo-composition figure {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 11px;
+  background: #17131a;
+  box-shadow: 0 13px 35px rgb(0 0 0 / 28%);
+  transform: translateZ(0);
+  transition: transform .48s cubic-bezier(.2,.75,.25,1), border-color .35s ease, box-shadow .35s ease;
+}
+.ugc-about-photo-composition figure:hover {
+  transform: perspective(1000px) rotateY(-1.4deg) rotateX(1.2deg) translateY(-3px);
+  border-color: rgb(255 248 255 / 55%);
+  box-shadow: 0 19px 42px rgb(0 0 0 / 40%), 0 0 24px rgb(255 143 193 / 13%);
+}
+.ugc-about-photo-composition img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s cubic-bezier(.2,.75,.25,1), filter .4s ease;
+}
+.ugc-about-photo-composition figure:hover img { transform: scale(1.035); filter: saturate(1.06) contrast(1.025); }
+.ugc-about-photo-main {
+  grid-row: 1 / span 2;
+  min-height: 0;
+  aspect-ratio: 4 / 5;
+}
+.ugc-about-photo-main img { object-position: 50% 22%; }
+.ugc-about-photo-main::after {
+  content: "";
+  position: absolute;
+  inset: 28% 0 0;
+  background: linear-gradient(180deg, transparent 2%, rgb(5 5 7 / 8%) 43%, rgb(5 5 7 / 91%) 100%);
+  pointer-events: none;
+}
+.ugc-about-photo-main figcaption {
+  position: absolute;
+  z-index: 2;
+  right: 15px;
+  bottom: 16px;
+  left: 15px;
+  display: grid;
+  gap: 5px;
+}
+.ugc-about-photo-caption__eyebrow {
+  color: #f2dce8;
+  font-size: 8px;
+  font-weight: 850;
+  letter-spacing: .15em;
+  line-height: 1.6;
+}
+.ugc-about-photo-main figcaption strong {
+  color: #fffefa;
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.3vw, 30px);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.05;
+}
+.ugc-about-photo-main figcaption > span:last-child { color: #e6dce8; font-size: 10px; }
+.ugc-about-photo-detail--hair img { object-position: 50% 38%; }
+.ugc-about-photo-detail--lifestyle img { object-position: 50% 22%; }
+.ugc-about-photo-detail figcaption {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  padding: 7px 8px;
+  border: 1px solid rgb(255 255 255 / 19%);
+  border-radius: 5px;
+  background: rgb(7 7 10 / 76%);
+  color: #fff9fd;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: .085em;
+  line-height: 1.6;
+  backdrop-filter: blur(12px);
+}
+.ugc-about-profile-copy { min-width: 0; }
+.ugc-about-profile-copy h2 {
+  margin: 0 0 22px;
+  color: #fffefa;
+  font-family: var(--serif);
+  font-size: clamp(36px, 4.6vw, 58px);
+  font-weight: 400;
+  letter-spacing: -.047em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.ugc-about-profile-copy h2 em { color: #f6c9df; font-style: normal; }
+.ugc-about-profile-copy p {
+  color: #d2c8d8;
+  font-size: 12px;
+  line-height: 1.95;
+}
+.ugc-about-profile-copy .ugc-about-profile-lead { color: #f0e8f2; font-size: 14px; line-height: 1.9; }
+.ugc-about-signal-list {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding-top: 19px;
+  border-top: 1px solid rgb(255 255 255 / 15%);
+}
+.ugc-about-signal-list span { display: flex; align-items: flex-start; gap: 10px; color: #eee5f0; font-size: 10px; line-height: 1.7; }
+.ugc-about-signal-list svg { flex: 0 0 auto; margin-top: 2px; color: #f4cce0; }
+.ugc-about-profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; margin-top: 27px; }
+.ugc-about-profile-actions .ugc-button { width: auto; }
+.ugc-about-photo-ribbon {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, .8fr) minmax(190px, .72fr);
+  gap: 14px;
+  margin-top: clamp(35px, 5vw, 68px);
+}
+.ugc-about-photo-ribbon figure {
+  position: relative;
+  min-height: 190px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 17%);
+  border-radius: 12px;
+  background: #111016;
+}
+.ugc-about-photo-ribbon figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  object-fit: cover;
+  transition: transform .65s cubic-bezier(.2,.75,.25,1), filter .4s ease;
+}
+.ugc-about-photo-ribbon figure:hover img { transform: scale(1.045); filter: saturate(1.08) contrast(1.025); }
+.ugc-about-photo-ribbon figure:first-child img { object-position: 50% 35%; }
+.ugc-about-photo-ribbon figure:nth-child(2) img { object-position: 50% 28%; }
+.ugc-about-photo-ribbon figcaption {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 11px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 6px;
+  background: rgb(7 7 10 / 78%);
+  color: #fff9fd;
+  font-size: 9px;
+  font-weight: 750;
+  line-height: 1.6;
+  backdrop-filter: blur(13px);
+}
+.ugc-about-photo-ribbon figcaption span { color: #f5cade; font-size: 8px; letter-spacing: .1em; }
+.ugc-about-photo-ribbon-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 15px;
+  padding: clamp(19px, 2.5vw, 30px);
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgb(255 143 193 / 12%), transparent 66%),
+    linear-gradient(145deg, #17131a, #09090d);
+}
+.ugc-about-photo-ribbon-copy svg { color: #f6c9df; }
+.ugc-about-photo-ribbon-copy p {
+  margin: 0;
+  color: #f6edf6;
+  font-family: var(--serif);
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.28;
+}
+
+/* Purpose, measurable objectives and process are presented as executive summaries. */
+.ugc-about-purpose-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ugc-about-purpose-card {
+  position: relative;
+  min-width: 0;
+  padding: clamp(24px, 3vw, 38px);
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 17%);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #151219, #0b0a0f 78%);
+  box-shadow: 0 18px 45px rgb(0 0 0 / 23%), inset 0 1px 0 rgb(255 255 255 / 5%);
+}
+.ugc-about-purpose-card::after {
+  content: "";
+  position: absolute;
+  right: -42px;
+  bottom: -68px;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 19px rgb(255 255 255 / 2%), 0 0 0 39px rgb(255 255 255 / 1.5%);
+  pointer-events: none;
+}
+.ugc-about-purpose-card--vision { background: linear-gradient(145deg, #17121a, #0a0a10 78%); }
+.ugc-about-purpose-icon {
+  display: grid;
+  width: 47px;
+  height: 47px;
+  place-items: center;
+  margin-bottom: 25px;
+  border: 1px solid rgb(255 243 251 / 33%);
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgb(255 255 255 / 13%), rgb(255 255 255 / 3%));
+  color: #fff8fc;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 0 21px rgb(255 143 193 / 8%);
+}
+.ugc-about-purpose-card .ugc-eyebrow { margin-bottom: 12px; color: #f6c9df !important; }
+.ugc-about-purpose-card h3 {
+  max-width: 550px;
+  margin: 0 0 16px;
+  color: #fffefa;
+  font-family: var(--serif);
+  font-size: clamp(27px, 3vw, 38px);
+  font-weight: 400;
+  letter-spacing: -.028em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.ugc-about-purpose-card > p:last-child { max-width: 600px; margin: 0; color: #d0c6d6; font-size: 12px; line-height: 1.9; }
+
+.ugc-about-objectives-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.ugc-about-objective-card {
+  position: relative;
+  min-width: 0;
+  min-height: 280px;
+  padding: 24px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 17%);
+  border-radius: 13px;
+  background: linear-gradient(145deg, #151219, #0b0a0f);
+  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+.ugc-about-objective-card:hover { transform: translateY(-4px); border-color: rgb(255 248 255 / 46%); box-shadow: 0 18px 39px rgb(0 0 0 / 30%), 0 0 20px rgb(255 143 193 / 9%); }
+.ugc-about-card-number { position: absolute; top: 19px; right: 20px; color: rgb(255 250 255 / 30%); font-size: 9px; font-weight: 850; letter-spacing: .15em; }
+.ugc-about-objective-icon {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  margin-bottom: 26px;
+  border: 1px solid rgb(255 255 255 / 23%);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 4%);
+  color: #f8ddec;
+}
+.ugc-about-objective-card h3 { margin: 0 0 12px; color: #fffefa; font-family: var(--serif); font-size: clamp(24px, 2.5vw, 31px); font-weight: 400; line-height: 1.13; letter-spacing: -.025em; }
+.ugc-about-objective-card p { margin: 0; color: #cec4d4; font-size: 11px; line-height: 1.85; }
+.ugc-about-objective-rule { display: block; width: 68px; height: 2px; margin-top: 22px; background: linear-gradient(90deg, #fffefa, #f6c9df, transparent); }
+
+.ugc-about-method-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.ugc-about-method-card { min-width: 0; padding: clamp(22px, 2.6vw, 32px); border: 1px solid rgb(255 255 255 / 18%); border-radius: 13px; background: linear-gradient(145deg, #16131a, #0c0b10); }
+.ugc-about-method-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 18px; border-bottom: 1px solid rgb(255 255 255 / 14%); }
+.ugc-about-method-top span:first-child { color: #fffefa; font-family: var(--serif); font-size: 27px; }
+.ugc-about-method-top span:last-child { color: #f5cade; font-size: 8px; font-weight: 850; letter-spacing: .15em; }
+.ugc-about-method-card h3 { margin: 22px 0 12px; color: #fffefa; font-family: var(--serif); font-size: clamp(25px, 2.5vw, 33px); font-weight: 400; line-height: 1.12; }
+.ugc-about-method-card p { margin: 0; color: #d0c6d6; font-size: 11px; line-height: 1.9; }
+.ugc-about-operating-note { display: flex; align-items: flex-start; gap: 14px; margin-top: 18px; padding: 18px 20px; border: 1px solid rgb(255 255 255 / 14%); border-radius: 10px; background: rgb(255 255 255 / 2.5%); }
+.ugc-about-operating-note svg { flex: 0 0 auto; margin-top: 2px; color: #f6d8e7; }
+.ugc-about-operating-note p { margin: 0; color: #cfc5d5; font-size: 10px; line-height: 1.85; }
+.ugc-about-operating-note strong { color: #fffefa; }
+
+.ugc-about-principles-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 13px; }
+.ugc-about-principles-grid article { min-width: 0; padding: 21px; border: 1px solid rgb(255 255 255 / 16%); border-radius: 11px; background: rgb(255 255 255 / 2%); }
+.ugc-about-principles-grid article > span { color: #f6c9df; font-size: 9px; font-weight: 850; letter-spacing: .15em; }
+.ugc-about-principles-grid h3 { margin: 18px 0 9px; color: #fffefa; font-family: var(--serif); font-size: 23px; font-weight: 400; line-height: 1.12; }
+.ugc-about-principles-grid p { margin: 0; color: #cfc5d5; font-size: 10px; line-height: 1.85; }
+
+.ugc-about-final-cta {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 28px;
+  margin-top: clamp(35px, 5vw, 60px);
+  padding: clamp(25px, 4.5vw, 50px);
+  border: 1px solid rgb(255 255 255 / 23%);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgb(255 143 193 / 12%), transparent 55%),
+    linear-gradient(125deg, #17131a, #09090e 78%);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 32%), inset 0 1px 0 rgb(255 255 255 / 7%);
+}
+.ugc-about-final-cta__copy h2 { margin: 0 0 15px; color: #fffefa; font-family: var(--serif); font-size: clamp(30px, 3.5vw, 45px); font-weight: 400; letter-spacing: -.035em; line-height: 1.08; }
+.ugc-about-final-cta__copy h2 em { color: #f6c9df; font-style: normal; }
+.ugc-about-final-cta__copy > p:last-child { max-width: 630px; margin: 0; color: #cfc5d5; font-size: 11px; line-height: 1.85; }
+.ugc-about-final-cta__actions { display: grid; justify-items: stretch; gap: 14px; min-width: 210px; }
+.ugc-about-final-cta__actions .ugc-inline-link { justify-content: center; }
+
+@media (max-width: 1050px) {
+  .ugc-about-profile-grid { grid-template-columns: 1fr; gap: 34px; }
+  .ugc-about-photo-composition { max-width: 750px; grid-template-rows: repeat(2, minmax(210px, 28vw)); }
+  .ugc-about-profile-copy { max-width: 850px; }
+  .ugc-about-principles-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ugc-about-final-cta { grid-template-columns: 1fr; }
+  .ugc-about-final-cta__actions { display: flex; flex-wrap: wrap; align-items: center; }
+}
+@media (max-width: 760px) {
+  .ugc-about-photo-composition { grid-template-rows: repeat(2, minmax(160px, 37vw)); gap: 9px; padding: 9px; }
+  .ugc-about-photo-ribbon { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ugc-about-photo-ribbon-copy { grid-column: 1 / -1; min-height: 150px; }
+  .ugc-about-purpose-grid, .ugc-about-method-grid { grid-template-columns: 1fr; }
+  .ugc-about-objectives-grid { grid-template-columns: 1fr; }
+  .ugc-about-objective-card { min-height: 0; }
+  .ugc-about-profile-copy h2 { font-size: clamp(35px, 9vw, 48px); }
+  .ugc-about-profile-actions { align-items: flex-start; flex-direction: column; }
+  .ugc-about-profile-actions .ugc-button { width: 100%; }
+  .ugc-about-final-cta__actions { align-items: stretch; flex-direction: column; }
+  .ugc-about-final-cta__actions .ugc-button { width: 100%; }
+}
+@media (max-width: 480px) {
+  .ugc-about-photo-composition { grid-template-columns: minmax(0,1.1fr) minmax(0,.72fr); grid-template-rows: repeat(2, minmax(130px, 42vw)); gap: 7px; padding: 7px; border-radius: 12px; }
+  .ugc-about-photo-main figcaption { right: 9px; bottom: 10px; left: 9px; }
+  .ugc-about-photo-caption__eyebrow { font-size: 6px; letter-spacing: .1em; }
+  .ugc-about-photo-main figcaption strong { font-size: 20px; }
+  .ugc-about-photo-main figcaption > span:last-child { font-size: 8px; }
+  .ugc-about-photo-detail figcaption { right: 5px; bottom: 5px; left: 5px; padding: 5px; font-size: 6px; }
+  .ugc-about-photo-ribbon { gap: 9px; }
+  .ugc-about-photo-ribbon figure, .ugc-about-photo-ribbon figure img { min-height: 155px; }
+  .ugc-about-principles-grid { grid-template-columns: 1fr; }
+  .ugc-about-purpose-card { padding: 23px; }
+  .ugc-about-final-cta { padding: 23px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ugc-page-hero__watermark { animation: none !important; background-position: 50% 50%; }
+  .ugc-about-photo-composition figure, .ugc-about-photo-composition img,
+  .ugc-about-photo-ribbon figure img, .ugc-about-objective-card { transition: none !important; }
+  .ugc-about-photo-composition figure:hover, .ugc-about-objective-card:hover { transform: none !important; }
+}
