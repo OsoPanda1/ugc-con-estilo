@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ArrowUpRight, Instagram, Mail, Menu, MessageCircle, X } from "lucide-react";
 import { DEFAULT_SETTINGS, type SiteSettings } from "@/lib/cms-client";
 import { buildWhatsAppUrl, normalizeWhatsAppNumber } from "@/lib/whatsapp";
@@ -17,13 +17,14 @@ const navigation = [
 
 export function SiteHeader({ settings = DEFAULT_SETTINGS }: { settings?: SiteSettings }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const whatsapp = (settings.contact_whatsapp || DEFAULT_SETTINGS.contact_whatsapp).replace(
-    /\D/g,
-    "",
+  const whatsapp = normalizeWhatsAppNumber(
+    settings.contact_whatsapp || DEFAULT_SETTINGS.contact_whatsapp,
   );
-  const helloMessage = encodeURIComponent(
-    "Hola Valeria, me gustaría conocer tus paquetes de contenido UGC.",
-  );
+  const helloUrl =
+    buildWhatsAppUrl(
+      whatsapp,
+      "Hola Valeria, me gustaría conocer tus paquetes de contenido UGC.",
+    ) || "/contacto";
   return (
     <>
       <div className="announcement announcement--global">
@@ -48,7 +49,7 @@ export function SiteHeader({ settings = DEFAULT_SETTINGS }: { settings?: SiteSet
         </nav>
         <a
           className="header-cta header-cta--global"
-          href={"https://wa.me/" + whatsapp + "?text=" + helloMessage}
+          href={helloUrl}
           target="_blank"
           rel="noreferrer"
         >
@@ -69,10 +70,10 @@ export function SiteHeader({ settings = DEFAULT_SETTINGS }: { settings?: SiteSet
 }
 
 export function SiteFooter({ settings = DEFAULT_SETTINGS }: { settings?: SiteSettings }) {
-  const whatsapp = (settings.contact_whatsapp || DEFAULT_SETTINGS.contact_whatsapp).replace(
-    /\D/g,
-    "",
+  const whatsapp = normalizeWhatsAppNumber(
+    settings.contact_whatsapp || DEFAULT_SETTINGS.contact_whatsapp,
   );
+  const whatsappUrl = buildWhatsAppUrl(whatsapp) || "/contacto";
   const email = settings.contact_email || DEFAULT_SETTINGS.contact_email;
   const instagram = settings.instagram_url || DEFAULT_SETTINGS.instagram_url;
   return (
@@ -92,7 +93,7 @@ export function SiteFooter({ settings = DEFAULT_SETTINGS }: { settings?: SiteSet
             {email}
             <ArrowUpRight size={13} />
           </a>
-          <a href={"https://wa.me/" + whatsapp} target="_blank" rel="noreferrer">
+          <a href={whatsappUrl} target="_blank" rel="noreferrer">
             <MessageCircle size={16} />
             WhatsApp +{whatsapp}
             <ArrowUpRight size={13} />
