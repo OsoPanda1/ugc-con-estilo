@@ -41,7 +41,7 @@ export function useSiteSettings() {
 
 export function SiteHeader({ settings = DEFAULT_SETTINGS }: { settings?: SiteSettings }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const whatsapp = (settings.contact_whatsapp || DEFAULT_SETTINGS.contact_whatsapp).replace(/\\D/g, "");
+  const whatsapp = (settings.contact_whatsapp || DEFAULT_SETTINGS.contact_whatsapp).replace(/\D/g, "");
   const helloMessage = encodeURIComponent("Hola Valeria, me gustaría conocer tus paquetes de contenido UGC.");
   return (
     <>
@@ -70,7 +70,7 @@ export function SiteHeader({ settings = DEFAULT_SETTINGS }: { settings?: SiteSet
 }
 
 export function SiteFooter({ settings = DEFAULT_SETTINGS }: { settings?: SiteSettings }) {
-  const whatsapp = (settings.contact_whatsapp || DEFAULT_SETTINGS.contact_whatsapp).replace(/\\D/g, "");
+  const whatsapp = (settings.contact_whatsapp || DEFAULT_SETTINGS.contact_whatsapp).replace(/\D/g, "");
   const email = settings.contact_email || DEFAULT_SETTINGS.contact_email;
   const instagram = settings.instagram_url || DEFAULT_SETTINGS.instagram_url;
   return (
