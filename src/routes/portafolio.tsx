@@ -6,6 +6,11 @@ import hero from "@/assets/hero.jpg.asset.json";
 import p1 from "@/assets/p1.jpg.asset.json";
 import p2 from "@/assets/p2.jpg.asset.json";
 import p3 from "@/assets/p3.jpg.asset.json";
+import creatorMilestone from "@/assets/490293620_4851377208420946_9162258111814359330_n.jpg";
+import creatorPortrait from "@/assets/754307007_122093382585414264_5046662048824482160_n.jpg";
+import diningExperience from "@/assets/912123531_1558136059668445_6452452086758539328_n.jpg";
+import hairExperience from "@/assets/Screenshot_20261206171948.png";
+import lifestyleExperience from "@/assets/Screenshot_20261206172117.png";
 import { cms, type PortfolioMedia } from "@/lib/cms-client";
 import { SiteFrame, SitePageHeading, SectionLabel } from "@/components/SiteChrome";
 import { useSiteSettings } from "@/hooks/use-site-settings";
@@ -82,6 +87,51 @@ const staticItems: GalleryItem[] = [
     format: "Dirección creativa",
     mediaType: "image",
     mediaUrl: hero.url,
+  },
+  {
+    id: "creator-portrait",
+    title: "Retrato cercano de la creadora",
+    category: "Belleza",
+    description: "Fotografía original de Valeria para mostrar su presencia y estilo visual. No se presenta como aval comercial ni como anuncio pagado.",
+    format: "Retrato",
+    mediaType: "image",
+    mediaUrl: creatorPortrait,
+  },
+  {
+    id: "hair-care-experience",
+    title: "Cuidado capilar y belleza",
+    category: "Belleza",
+    description: "Muestra visual de una experiencia de cuidado capilar, sin atribuir resultados no verificados a marcas o productos.",
+    format: "Experiencia de belleza",
+    mediaType: "image",
+    mediaUrl: hairExperience,
+  },
+  {
+    id: "lifestyle-moment",
+    title: "Un momento lifestyle",
+    category: "Lifestyle",
+    description: "Fotografía lifestyle para propuestas de contenido cercano y cotidiano.",
+    format: "Lifestyle",
+    mediaType: "image",
+    mediaUrl: lifestyleExperience,
+  },
+  {
+    id: "dining-experience",
+    title: "Narrativa gastronómica",
+    category: "Experiencias",
+    description: "Muestra visual de una experiencia gastronómica; la imagen no implica patrocinio o recomendación del establecimiento.",
+    format: "Experiencia",
+    mediaType: "image",
+    mediaUrl: diningExperience,
+  },
+  {
+    id: "creator-journey",
+    title: "Una parte del recorrido personal",
+    category: "Detrás de cámaras",
+    description: "Fotografía personal del recorrido de la creadora, no asociada a una campaña ni atribuida como testimonio de marca.",
+    format: "Retrato personal",
+    mediaType: "image",
+    mediaUrl: creatorMilestone,
   },
 ];
 
