@@ -32,6 +32,8 @@ describe("UGC site content", () => {
     expect(BRANDS).toHaveLength(10);
     expect(SERVICES).toHaveLength(6);
     expect(BRANDS.every(([name]) => name.trim().length > 0)).toBe(true);
-    expect(SERVICES.every(([number, title, description]) => Boolean(number && title && description))).toBe(true);
+    expect(
+      SERVICES.every(([number, title, description]) => Boolean(number && title && description)),
+    ).toBe(true);
   });
 });

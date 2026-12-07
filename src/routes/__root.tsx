@@ -80,13 +80,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Valeria Bautista | Creadora UGC & Estratega de Contenido en CDMX" },
-      { name: "description", content: "Contenido UGC, belleza, lifestyle, restaurantes y experiencias en Ciudad de México." },
+      {
+        name: "description",
+        content:
+          "Contenido UGC, belleza, lifestyle, restaurantes y experiencias en Ciudad de México.",
+      },
       { name: "author", content: "Valeria Bautista" },
-      { property: "og:title", content: "Valeria Bautista | Creadora UGC & Estratega de Contenido en CDMX" },
-      { property: "og:description", content: "Contenido UGC, belleza, lifestyle, restaurantes y experiencias en Ciudad de México." },
+      {
+        property: "og:title",
+        content: "Valeria Bautista | Creadora UGC & Estratega de Contenido en CDMX",
+      },
+      {
+        property: "og:description",
+        content:
+          "Contenido UGC, belleza, lifestyle, restaurantes y experiencias en Ciudad de México.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-          ],
+    ],
     links: [
       {
         rel: "stylesheet",
@@ -94,7 +105,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap",
+      },
       { rel: "icon", href: "/valeria-bautista-monogram.svg", type: "image/svg+xml" },
       { rel: "alternate icon", href: "/favicon.ico", type: "image/x-icon" },
     ],

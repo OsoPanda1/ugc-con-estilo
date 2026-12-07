@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as MarcasRouteImport } from './routes/marcas'
+import { Route as OpinionesRouteImport } from './routes/opiniones'
+import { Route as PortafolioRouteImport } from './routes/portafolio'
+import { Route as ServiciosRouteImport } from './routes/servicios'
+import { Route as SobreMiRouteImport } from './routes/sobre-mi'
+import { Route as TarifasRouteImport } from './routes/tarifas'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarcasRoute = MarcasRouteImport.update({
+  id: '/marcas',
+  path: '/marcas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpinionesRoute = OpinionesRouteImport.update({
+  id: '/opiniones',
+  path: '/opiniones',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortafolioRoute = PortafolioRouteImport.update({
+  id: '/portafolio',
+  path: '/portafolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiciosRoute = ServiciosRouteImport.update({
+  id: '/servicios',
+  path: '/servicios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreMiRoute = SobreMiRouteImport.update({
+  id: '/sobre-mi',
+  path: '/sobre-mi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TarifasRoute = TarifasRouteImport.update({
+  id: '/tarifas',
+  path: '/tarifas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/contacto': typeof ContactoRoute
+  '/marcas': typeof MarcasRoute
+  '/opiniones': typeof OpinionesRoute
+  '/portafolio': typeof PortafolioRoute
+  '/servicios': typeof ServiciosRoute
+  '/sobre-mi': typeof SobreMiRoute
+  '/tarifas': typeof TarifasRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/contacto': typeof ContactoRoute
+  '/marcas': typeof MarcasRoute
+  '/opiniones': typeof OpinionesRoute
+  '/portafolio': typeof PortafolioRoute
+  '/servicios': typeof ServiciosRoute
+  '/sobre-mi': typeof SobreMiRoute
+  '/tarifas': typeof TarifasRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/contacto': typeof ContactoRoute
+  '/marcas': typeof MarcasRoute
+  '/opiniones': typeof OpinionesRoute
+  '/portafolio': typeof PortafolioRoute
+  '/servicios': typeof ServiciosRoute
+  '/sobre-mi': typeof SobreMiRoute
+  '/tarifas': typeof TarifasRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/contacto'
+    | '/marcas'
+    | '/opiniones'
+    | '/portafolio'
+    | '/servicios'
+    | '/sobre-mi'
+    | '/tarifas'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/contacto'
+    | '/marcas'
+    | '/opiniones'
+    | '/portafolio'
+    | '/servicios'
+    | '/sobre-mi'
+    | '/tarifas'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/contacto'
+    | '/marcas'
+    | '/opiniones'
+    | '/portafolio'
+    | '/servicios'
+    | '/sobre-mi'
+    | '/tarifas'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  ContactoRoute: typeof ContactoRoute
+  MarcasRoute: typeof MarcasRoute
+  OpinionesRoute: typeof OpinionesRoute
+  PortafolioRoute: typeof PortafolioRoute
+  ServiciosRoute: typeof ServiciosRoute
+  SobreMiRoute: typeof SobreMiRoute
+  TarifasRoute: typeof TarifasRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marcas': {
+      id: '/marcas'
+      path: '/marcas'
+      fullPath: '/marcas'
+      preLoaderRoute: typeof MarcasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/opiniones': {
+      id: '/opiniones'
+      path: '/opiniones'
+      fullPath: '/opiniones'
+      preLoaderRoute: typeof OpinionesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portafolio': {
+      id: '/portafolio'
+      path: '/portafolio'
+      fullPath: '/portafolio'
+      preLoaderRoute: typeof PortafolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicios': {
+      id: '/servicios'
+      path: '/servicios'
+      fullPath: '/servicios'
+      preLoaderRoute: typeof ServiciosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre-mi': {
+      id: '/sobre-mi'
+      path: '/sobre-mi'
+      fullPath: '/sobre-mi'
+      preLoaderRoute: typeof SobreMiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tarifas': {
+      id: '/tarifas'
+      path: '/tarifas'
+      fullPath: '/tarifas'
+      preLoaderRoute: typeof TarifasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  ContactoRoute: ContactoRoute,
+  MarcasRoute: MarcasRoute,
+  OpinionesRoute: OpinionesRoute,
+  PortafolioRoute: PortafolioRoute,
+  ServiciosRoute: ServiciosRoute,
+  SobreMiRoute: SobreMiRoute,
+  TarifasRoute: TarifasRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -15,7 +15,8 @@ export const PRICING_PACKS: PricingPack[] = [
     price: "$2,000",
     suffix: "MXN",
     note: "Paquete mensual",
-    detail: "Cinco historias para presentar un producto local, negocio o marca, con una publicación por semana durante el mes. La sexta historia se incluye de regalo.",
+    detail:
+      "Cinco historias para presentar un producto local, negocio o marca, con una publicación por semana durante el mes. La sexta historia se incluye de regalo.",
     featured: false,
     badge: "",
     features: [
@@ -30,7 +31,8 @@ export const PRICING_PACKS: PricingPack[] = [
     price: "$2,500",
     suffix: "MXN",
     note: "Video + stories",
-    detail: "Una pieza de video para comunicar una experiencia o producto, acompañada de cuatro historias y una mención promocional.",
+    detail:
+      "Una pieza de video para comunicar una experiencia o producto, acompañada de cuatro historias y una mención promocional.",
     featured: false,
     badge: "",
     features: [
@@ -45,7 +47,8 @@ export const PRICING_PACKS: PricingPack[] = [
     price: "$500–$3,000",
     suffix: "MXN",
     note: "Locución a medida",
-    detail: "Audio de locución estilo podcast para el marketing de un negocio, marca o producto. El alcance, la duración y el contenido específico se definen previamente con el cliente.",
+    detail:
+      "Audio de locución estilo podcast para el marketing de un negocio, marca o producto. El alcance, la duración y el contenido específico se definen previamente con el cliente.",
     featured: false,
     badge: "",
     features: [
@@ -60,7 +63,8 @@ export const PRICING_PACKS: PricingPack[] = [
     price: "$12,499",
     suffix: "MXN / año",
     note: "Suscripción anual",
-    detail: "Una presencia creativa constante durante 12 meses. El precio corresponde al periodo anual completo, no a una mensualidad.",
+    detail:
+      "Una presencia creativa constante durante 12 meses. El precio corresponde al periodo anual completo, no a una mensualidad.",
     featured: true,
     badge: "MÁS VENDIDO",
     features: [
@@ -86,10 +90,40 @@ export const BRANDS: Array<[string, string]> = [
 ];
 
 export const SERVICES: Array<[string, string, string, string]> = [
-  ["01", "Videos UGC", "Videos verticales con narrativa natural, demostración y un mensaje adaptado al objetivo de la marca.", "TikTok · Reels · Ads"],
-  ["02", "Stories estratégicas", "Historias breves para presentar productos, experiencias, novedades y llamados a la acción.", "Instagram Stories"],
-  ["03", "Collabs & eventos", "Colaboraciones con marcas, experiencias presenciales, eventos y locaciones de la CDMX.", "A cotizar"],
-  ["04", "Microinfluencer", "Contenido con voz propia y conexión con audiencias locales o de nicho, según la campaña.", "Alcance de comunidad"],
-  ["05", "Trending videos", "Piezas inspiradas en tendencias relevantes, adaptadas a la personalidad de cada marca.", "Cultura social"],
-  ["06", "Voiceover", "Locución y narración para dar claridad, ritmo y personalidad a piezas audiovisuales.", "Voz para tu historia"],
+  [
+    "01",
+    "Videos UGC",
+    "Videos verticales con narrativa natural, demostración y un mensaje adaptado al objetivo de la marca.",
+    "TikTok · Reels · Ads",
+  ],
+  [
+    "02",
+    "Stories estratégicas",
+    "Historias breves para presentar productos, experiencias, novedades y llamados a la acción.",
+    "Instagram Stories",
+  ],
+  [
+    "03",
+    "Collabs & eventos",
+    "Colaboraciones con marcas, experiencias presenciales, eventos y locaciones de la CDMX.",
+    "A cotizar",
+  ],
+  [
+    "04",
+    "Microinfluencer",
+    "Contenido con voz propia y conexión con audiencias locales o de nicho, según la campaña.",
+    "Alcance de comunidad",
+  ],
+  [
+    "05",
+    "Trending videos",
+    "Piezas inspiradas en tendencias relevantes, adaptadas a la personalidad de cada marca.",
+    "Cultura social",
+  ],
+  [
+    "06",
+    "Voiceover",
+    "Locución y narración para dar claridad, ritmo y personalidad a piezas audiovisuales.",
+    "Voz para tu historia",
+  ],
 ];
