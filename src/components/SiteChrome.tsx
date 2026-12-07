@@ -20,12 +20,9 @@ export function useSiteSettings() {
   useEffect(() => {
     if (!cms) return;
     let active = true;
-    cms
-      .from("site_settings")
-      .select("value")
-      .eq("id", "main")
-      .maybeSingle()
-      .then(({ data }) => {
+    void Promise.resolve(
+      cms.from("site_settings").select("value").eq("id", "main").maybeSingle()
+    ).then(({ data }) => {
         if (active && data?.value) setSettings({ ...DEFAULT_SETTINGS, ...data.value });
       })
       .catch(() => {
