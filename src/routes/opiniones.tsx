@@ -26,8 +26,9 @@ function FeedbackPage() {
       return;
     }
     let active = true;
-    cms.from("client_feedback").select("id,client_name,brand_name,role,comment,rating").eq("approved", true).eq("published", true).order("created_at", { ascending: false }).limit(24)
-      .then(({ data, error }) => {
+    void Promise.resolve(
+      cms.from("client_feedback").select("id,client_name,brand_name,role,comment,rating").eq("approved", true).eq("published", true).order("created_at", { ascending: false }).limit(24)
+    ).then(({ data, error }) => {
         if (!active) return;
         if (error) setLoadError("No fue posible consultar las opiniones publicadas. El formulario permanece disponible si la base de datos permite recibir envíos.");
         else if (data) setFeedback(data as ClientFeedback[]);
