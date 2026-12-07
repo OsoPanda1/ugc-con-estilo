@@ -1,7 +1,29 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowLeft, ImagePlus, LogOut, Save, ShieldCheck, Trash2, UploadCloud, Video } from "lucide-react";
-import { cms, cmsConfigured, DEFAULT_SETTINGS, OWNER_EMAIL, type PortfolioMedia, type SiteSettings } from "@/lib/cms-client";
+import { cms, cmsConfigured, CMS_CONFIGURATION_MESSAGE, DEFAULT_SETTINGS, OWNER_EMAIL, SUPABASE_URL, type PortfolioMedia, type SiteSettings } from "@/lib/cms-client";
+
+function getPublicStorageObjectKey(mediaUrl: string, bucket: string): string | null {
+  try {
+    const media = new URL(mediaUrl);
+    if (!SUPABASE_URL || media.origin !== new URL(SUPABASE_URL).origin) return null;
+    const marker = "/storage/v1/object/public/" + bucket + "/";
+    const markerIndex = media.pathname.indexOf(marker);
+    if (markerIndex < 0) return null;
+    const encodedKey = media.pathname.slice(markerIndex + marker.length);
+    if (!encodedKey) return null;
+    return encodedKey.split("/").map((segment) => {
+      try {
+        return decodeURIComponent(segment);
+      } catch {
+        return segment;
+      }
+    }).join("/");
+  } catch {
+    return null;
+  }
+}
+
 
 export const Route = createFileRoute("/admin")({
   head: () => ({ meta: [
@@ -32,30 +54,46 @@ function AdminPage() {
 
   async function loadContent() {
     if (!cms) return;
-    const [settingResult, mediaResult, feedbackResult] = await Promise.all([
-      cms.from("site_settings").select("value").eq("id", "main").maybeSingle(),
-      cms.from("site_media").select("*").order("sort_order", { ascending: true }).order("created_at", { ascending: false }),
-      cms.from("client_feedback").select("*").order("created_at", { ascending: false }),
-    ]);
-    if (settingResult.data?.value) setSettings({ ...DEFAULT_SETTINGS, ...settingResult.data.value });
-    if (mediaResult.data) setItems(mediaResult.data as PortfolioMedia[]);
-    if (feedbackResult.data) setFeedback(feedbackResult.data as typeof feedback);
-    if (settingResult.error || mediaResult.error || feedbackResult.error) setNotice("No se pudo cargar el contenido. Verifica las tablas y las políticas RLS indicadas en docs/OWNER-CMS-SETUP.md.");
+    try {
+      const [settingResult, mediaResult, feedbackResult] = await Promise.all([
+        cms.from("site_settings").select("value").eq("id", "main").maybeSingle(),
+        cms.from("site_media").select("*").order("sort_order", { ascending: true }).order("created_at", { ascending: false }),
+        cms.from("client_feedback").select("*").order("created_at", { ascending: false }),
+      ]);
+      if (settingResult.data?.value) setSettings({ ...DEFAULT_SETTINGS, ...settingResult.data.value });
+      if (mediaResult.data) setItems(mediaResult.data as PortfolioMedia[]);
+      if (feedbackResult.data) setFeedback(feedbackResult.data as typeof feedback);
+      if (settingResult.error || mediaResult.error || feedbackResult.error) {
+        setNotice("No se pudo cargar el contenido. Comprueba las tablas y políticas RLS indicadas en docs/OWNER-CMS-SETUP.md.");
+      }
+    } catch {
+      setNotice("No se pudo conectar con el CMS. Comprueba la conexión, las credenciales y el estado de Supabase.");
+    }
   }
 
   useEffect(() => {
     if (!cms) { setBooting(false); return; }
-    cms.auth.getSession().then(({ data }) => {
-      const user = data.session?.user;
-      if (user?.email?.toLowerCase() === OWNER_EMAIL) setSessionEmail(user.email);
-      setBooting(false);
-    });
+    let active = true;
     const { data: listener } = cms.auth.onAuthStateChange((_event, session) => {
       const userEmail = session?.user?.email?.toLowerCase() ?? null;
       setSessionEmail(userEmail === OWNER_EMAIL ? userEmail : null);
-      if (userEmail === OWNER_EMAIL) void loadContent();
     });
-    return () => listener.subscription.unsubscribe();
+    void cms.auth.getSession()
+      .then(({ data }) => {
+        if (!active) return;
+        const user = data.session?.user;
+        if (user?.email?.toLowerCase() === OWNER_EMAIL) setSessionEmail(user.email || null);
+      })
+      .catch(() => {
+        if (active) setNotice("No se pudo verificar la sesión. Comprueba la conectividad con Supabase e inténtalo de nuevo.");
+      })
+      .finally(() => {
+        if (active) setBooting(false);
+      });
+    return () => {
+      active = false;
+      listener.subscription.unsubscribe();
+    };
   }, []);
 
   useEffect(() => { if (sessionEmail) void loadContent(); }, [sessionEmail]);
@@ -63,13 +101,22 @@ function AdminPage() {
   async function signIn(event: FormEvent) {
     event.preventDefault();
     if (!cms) return;
-    setBusy(true); setNotice("");
-    const result = await cms.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
-    setBusy(false);
-    if (result.error) setNotice("No se pudo iniciar sesión. Comprueba las credenciales de la cuenta propietaria.");
-    else if (result.data.user?.email?.toLowerCase() !== OWNER_EMAIL) {
-      await cms.auth.signOut();
-      setNotice("Acceso denegado: esta cuenta no está autorizada como propietaria del sitio.");
+    setBusy(true);
+    setNotice("");
+    try {
+      const result = await cms.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
+      if (result.error) {
+        setNotice("No se pudo iniciar sesión. Comprueba las credenciales de la cuenta propietaria.");
+      } else if (result.data.user?.email?.toLowerCase() !== OWNER_EMAIL) {
+        await cms.auth.signOut();
+        setNotice("Acceso denegado: esta cuenta no está autorizada como propietaria del sitio.");
+      } else {
+        setPassword("");
+      }
+    } catch {
+      setNotice("No se pudo completar el inicio de sesión. Verifica la conexión con Supabase.");
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -151,26 +198,28 @@ function AdminPage() {
       setNotice("No se pudo eliminar el registro multimedia.");
       return;
     }
-    const marker = "/storage/v1/object/public/valeria-media/";
-    const markerIndex = item.media_url.indexOf(marker);
+    const objectKey = getPublicStorageObjectKey(item.media_url, "valeria-media");
     let storageWarning = false;
-    if (markerIndex >= 0) {
-      const objectKey = decodeURIComponent(item.media_url.slice(markerIndex + marker.length).split("?")[0]);
-      const { error: storageError } = await cms.storage.from("valeria-media").remove([objectKey]);
-      storageWarning = Boolean(storageError);
+    if (objectKey) {
+      try {
+        const { error: storageError } = await cms.storage.from("valeria-media").remove([objectKey]);
+        storageWarning = Boolean(storageError);
+      } catch {
+        storageWarning = true;
+      }
     }
     setBusy(false);
     setNotice(storageWarning ? "Registro eliminado. No se pudo borrar el archivo de Storage; revisa el bucket para evitar un archivo huérfano." : "Contenido eliminado.");
     await loadContent();
   }
 
-  if (!cmsConfigured) return <main className="min-h-screen bg-[#f8f5f2] px-5 py-12 text-[#282421]"><div className="mx-auto max-w-2xl rounded-2xl border border-[#ded4cd] bg-white p-8"><a href="/" className="mb-8 inline-flex items-center gap-2 text-sm"><ArrowLeft size={16}/> Volver al sitio</a><ShieldCheck className="mb-4" size={32}/><h1 className="font-serif text-4xl">Centro privado de Valeria</h1><p className="mt-4 leading-7 text-stone-600">El panel está preparado, pero el CMS todavía no tiene credenciales de Supabase. Para proteger la cuenta y conservar los cambios entre dispositivos, configura las variables y políticas indicadas en la guía de instalación. No se usa una contraseña simulada ni almacenamiento local inseguro.</p><p className="mt-4 text-sm">Cuenta propietaria prevista: <strong>{OWNER_EMAIL}</strong></p><a className="mt-6 inline-block underline" href="https://supabase.com/dashboard">Abrir Supabase</a></div></main>;
+  if (!cmsConfigured) return <main className="admin-page-shell min-h-screen px-5 py-12"><div className="mx-auto max-w-2xl rounded-2xl border border-[#ded4cd] bg-white p-8"><a href="/" className="mb-8 inline-flex items-center gap-2 text-sm"><ArrowLeft size={16}/> Volver al sitio</a><ShieldCheck className="mb-4" size={32}/><h1 className="font-serif text-4xl">Centro privado de Valeria</h1><p className="mt-4 leading-7 text-stone-600">{CMS_CONFIGURATION_MESSAGE} Para proteger la cuenta y conservar los cambios entre dispositivos, configura las variables y políticas indicadas en la guía de instalación. No se usa una contraseña simulada ni almacenamiento local inseguro.</p><p className="mt-4 text-sm">Cuenta propietaria prevista: <strong>{OWNER_EMAIL}</strong></p><a className="mt-6 inline-block underline" href="https://supabase.com/dashboard">Abrir Supabase</a></div></main>;
 
-  if (booting) return <main className="min-h-screen grid place-items-center bg-[#f8f5f2]">Comprobando sesión segura…</main>;
+  if (booting) return <main className="admin-page-shell min-h-screen grid place-items-center">Comprobando sesión segura…</main>;
 
-  if (!sessionEmail) return <main className="min-h-screen bg-[#f8f5f2] px-5 py-12 text-[#282421]"><form onSubmit={signIn} className="mx-auto max-w-md rounded-2xl border border-[#ded4cd] bg-white p-8 shadow-sm"><a href="/" className="mb-8 inline-flex items-center gap-2 text-sm"><ArrowLeft size={16}/> Volver al sitio</a><ShieldCheck size={32} className="mb-4 text-[#9e566d]"/><p className="text-xs uppercase tracking-[.2em] text-[#9e566d]">Acceso restringido</p><h1 className="mt-2 font-serif text-4xl">Ajustes del sitio</h1><p className="my-5 text-sm leading-6 text-stone-600">Solo la cuenta propietaria puede administrar contenido, medios y datos públicos.</p><label className="mb-2 block text-sm">Correo de la cuenta propietaria</label><input className="mb-4 w-full rounded-lg border p-3" type="email" autoComplete="username" required value={email} onChange={e=>setEmail(e.target.value)} /><label className="mb-2 block text-sm">Contraseña</label><input className="mb-5 w-full rounded-lg border p-3" type="password" autoComplete="current-password" required value={password} onChange={e=>setPassword(e.target.value)} /><button disabled={busy} className="w-full rounded-lg bg-[#282421] p-3 text-white disabled:opacity-50">{busy ? "Validando…" : "Entrar al panel"}</button>{notice && <p role="status" className="mt-4 text-sm text-[#9e566d]">{notice}</p>}<p className="mt-5 text-xs leading-5 text-stone-500">La cuenta debe existir en Supabase Auth y usar exactamente el correo autorizado. El control real de permisos se aplica también en la base de datos.</p></form></main>;
+  if (!sessionEmail) return <main className="admin-page-shell min-h-screen px-5 py-12"><form onSubmit={signIn} className="mx-auto max-w-md rounded-2xl border border-[#ded4cd] bg-white p-8 shadow-sm"><a href="/" className="mb-8 inline-flex items-center gap-2 text-sm"><ArrowLeft size={16}/> Volver al sitio</a><ShieldCheck size={32} className="mb-4 text-[#9e566d]"/><p className="text-xs uppercase tracking-[.2em] text-[#9e566d]">Acceso restringido</p><h1 className="mt-2 font-serif text-4xl">Ajustes del sitio</h1><p className="my-5 text-sm leading-6 text-stone-600">Solo la cuenta propietaria puede administrar contenido, medios y datos públicos.</p><label className="mb-2 block text-sm">Correo de la cuenta propietaria</label><input className="mb-4 w-full rounded-lg border p-3" type="email" autoComplete="username" required value={email} onChange={e=>setEmail(e.target.value)} /><label className="mb-2 block text-sm">Contraseña</label><input className="mb-5 w-full rounded-lg border p-3" type="password" autoComplete="current-password" required value={password} onChange={e=>setPassword(e.target.value)} /><button disabled={busy} className="w-full rounded-lg bg-[#282421] p-3 text-white disabled:opacity-50">{busy ? "Validando…" : "Entrar al panel"}</button>{notice && <p role="status" className="mt-4 text-sm text-[#9e566d]">{notice}</p>}<p className="mt-5 text-xs leading-5 text-stone-500">La cuenta debe existir en Supabase Auth y usar exactamente el correo autorizado. El control real de permisos se aplica también en la base de datos.</p></form></main>;
 
-  return <main className="min-h-screen bg-[#f8f5f2] px-4 py-8 text-[#282421] md:px-8"><div className="mx-auto max-w-6xl"><header className="mb-8 flex flex-wrap items-center justify-between gap-4"><div><p className="text-xs uppercase tracking-[.2em] text-[#9e566d]">Valeria Bautista · CMS privado</p><h1 className="mt-2 font-serif text-4xl md:text-5xl">Tu sitio, tus historias.</h1><p className="mt-2 text-sm text-stone-600">Sesión: {sessionEmail}</p></div><div className="flex gap-3"><a href="/" className="inline-flex items-center gap-2 rounded-lg border px-4 py-3 text-sm"><ArrowLeft size={16}/> Ver sitio</a><button onClick={() => void cms?.auth.signOut()} className="inline-flex items-center gap-2 rounded-lg border px-4 py-3 text-sm"><LogOut size={16}/> Salir</button></div></header>
+  return <main className="admin-page-shell min-h-screen px-4 py-8 md:px-8"><div className="mx-auto max-w-6xl"><header className="mb-8 flex flex-wrap items-center justify-between gap-4"><div><p className="text-xs uppercase tracking-[.2em] text-[#9e566d]">Valeria Bautista · CMS privado</p><h1 className="mt-2 font-serif text-4xl md:text-5xl">Tu sitio, tus historias.</h1><p className="mt-2 text-sm text-stone-600">Sesión: {sessionEmail}</p></div><div className="flex gap-3"><a href="/" className="inline-flex items-center gap-2 rounded-lg border px-4 py-3 text-sm"><ArrowLeft size={16}/> Ver sitio</a><button onClick={() => void cms?.auth.signOut()} className="inline-flex items-center gap-2 rounded-lg border px-4 py-3 text-sm"><LogOut size={16}/> Salir</button></div></header>
   {notice && <p role="status" className="mb-5 rounded-lg border border-[#dfc3cb] bg-white p-4 text-sm">{notice}</p>}
   <div className="grid gap-6 lg:grid-cols-[.9fr_1.1fr]"><section className="rounded-2xl border border-[#ded4cd] bg-white p-6"><h2 className="mb-5 font-serif text-3xl">Ajustes generales</h2><form onSubmit={saveSettings} className="space-y-4">{([["hero_title","Titular principal"],["hero_description","Descripción principal"],["announcement","Franja superior"],["contact_email","Correo público"],["contact_whatsapp","WhatsApp (código país, solo números)"],["instagram_url","Enlace de Instagram"]] as const).map(([key,label])=><label key={key} className="block text-sm">{label}{key==="hero_description"||key==="hero_title"||key==="announcement"?<textarea className="mt-2 w-full rounded-lg border p-3" rows={key==="hero_description"?4:2} value={settings[key]} onChange={e=>setSettings(s=>({...s,[key]:e.target.value}))}/>:<input className="mt-2 w-full rounded-lg border p-3" value={settings[key]} onChange={e=>setSettings(s=>({...s,[key]:e.target.value}))}/>}</label>)}<button disabled={busy} className="inline-flex items-center gap-2 rounded-lg bg-[#282421] px-5 py-3 text-sm text-white"><Save size={16}/> Guardar ajustes</button></form></section>
   <section className="rounded-2xl border border-[#ded4cd] bg-white p-6"><h2 className="mb-5 font-serif text-3xl">Publicar contenido</h2><form onSubmit={addMedia} className="space-y-4"><label className="block text-sm">Título<input required maxLength={100} className="mt-2 w-full rounded-lg border p-3" value={title} onChange={e=>setTitle(e.target.value)}/></label><div className="grid gap-4 sm:grid-cols-2"><label className="block text-sm">Categoría<select className="mt-2 w-full rounded-lg border p-3" value={category} onChange={e=>setCategory(e.target.value)}>{["Belleza","Lifestyle","Restaurantes","Eventos","Travel","Bienestar","Retail","Otros"].map(x=><option key={x}>{x}</option>)}</select></label><label className="block text-sm">Formato<select className="mt-2 w-full rounded-lg border p-3" value={kind} onChange={e=>setKind(e.target.value as "image"|"video"|"audio")}><option value="image">Fotografía</option><option value="video">Video / Reel</option><option value="audio">Audio / Voiceover</option></select></label></div><label className="block text-sm">Archivo de foto, video o audio (opcional)<span className="mt-2 flex items-center gap-2 rounded-lg border border-dashed p-4"><UploadCloud size={18}/><input type="file" accept={kind==="image"?"image/jpeg,image/png,image/webp":kind==="video"?"video/mp4,video/webm,video/quicktime":"audio/mpeg,audio/mp4,audio/aac,audio/wav,audio/ogg,audio/webm"} onChange={e=>setFile(e.target.files?.[0]??null)}/></span><span className="mt-1 block text-xs text-stone-500">Límites: imágenes 12 MB; video/audio 50 MB. Las URL externas deben usar HTTPS y contar con derechos de uso.</span></label><label className="block text-sm">O URL HTTPS del contenido<input className="mt-2 w-full rounded-lg border p-3" type="url" placeholder="https://…" value={url} onChange={e=>setUrl(e.target.value)}/></label>{kind==="video"&&<label className="block text-sm">URL de portada (opcional)<input className="mt-2 w-full rounded-lg border p-3" type="url" placeholder="https://…" value={poster} onChange={e=>setPoster(e.target.value)}/></label>}<label className="block text-sm">Descripción<textarea maxLength={500} rows={3} className="mt-2 w-full rounded-lg border p-3" value={description} onChange={e=>setDescription(e.target.value)}/></label><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={published} onChange={e=>setPublished(e.target.checked)}/> Publicar al guardar</label><button disabled={busy} className="inline-flex items-center gap-2 rounded-lg bg-[#282421] px-5 py-3 text-sm text-white"><ImagePlus size={16}/> Guardar contenido</button></form></section></div>
