@@ -42,8 +42,9 @@ function PortfolioPage() {
   useEffect(() => {
     if (!cms) return;
     let active = true;
-    cms.from("site_media").select("*").eq("published", true).order("sort_order", { ascending: true })
-      .then(({ data, error }) => {
+    void Promise.resolve(
+      cms.from("site_media").select("*").eq("published", true).order("sort_order", { ascending: true })
+    ).then(({ data, error }) => {
         if (!active) return;
         if (error) setStatus("La galería publicada del CMS no está disponible en este momento. Se muestran las muestras visuales locales.");
         else if (data) setMedia(data as PortfolioMedia[]);
