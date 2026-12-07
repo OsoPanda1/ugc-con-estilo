@@ -9,6 +9,7 @@ import p3 from "@/assets/p3.jpg.asset.json";
 import collaborationsImage from "@/assets/colaboraciones.png";
 import { cms, DEFAULT_SETTINGS, type PortfolioMedia, type SiteSettings } from "@/lib/cms-client";
 import { ValeriaBrand } from "@/components/ValeriaBrand";
+import { BRANDS as brands, SERVICES as services, PRICING_PACKS as prices } from "@/lib/ugc-content";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -25,87 +26,13 @@ export const Route = createFileRoute("/")({
 const WHATSAPP = "525633440621";
 const EMAIL = "valeriabtru@gmail.com";
 const INSTAGRAM = "https://www.instagram.com/valeriabtru_oficial/";
-const nav = [["Portafolio", "#portafolio"], ["Instagram", "#instagram"], ["Servicios", "#servicios"], ["Marcas", "#marcas"], ["Opiniones", "#opiniones"], ["Tarifas", "#tarifas"], ["Contacto", "#contacto"]];
+const nav = [["Inicio", "/"], ["Portafolio", "/portafolio"], ["Servicios", "/servicios"], ["Tarifas", "/tarifas"], ["Marcas", "/marcas"], ["Opiniones", "/opiniones"], ["Sobre mí", "/sobre-mi"], ["Contacto", "/contacto"]];
 const works = [
   { img: portrait.url, niche: "Belleza", format: "Retrato de creadora", title: "Belleza en primera persona", note: "Retrato original de Valeria. Presenta a la creadora; no se atribuye a una campaña comercial ni a resultados de marca." },
   { img: p2.url, niche: "Lifestyle", format: "Muestra visual", title: "Lifestyle y producto", note: "Muestra visual de estilo. El contexto de marca, el objetivo y los entregables se añadirán cuando estén documentados y autorizados." },
   { img: p3.url, niche: "Experiencias", format: "Muestra visual", title: "Lugares y experiencias", note: "Muestra visual para ilustrar el universo de contenido. No se presentan métricas ni resultados de campaña no verificados." },
 ];
-const brands = [
-  ["api", "by mímico"], ["vainila", "Health & green bar"], ["A&K BEAUTY CENTER", "Colaboración registrada"], ["Felibert & Loza", "Advanced Dentistry"],
-  ["EMPLOYEES ONLY", "Mixology workshops · Roma Norte · CDMX · Est. 2024"], ["CASA ARTEMISA", "Colaboración registrada"], ["VSB LASER CENTER", "Colaboración registrada"],
-  ["vinito& finanzas", "Colaboración registrada"], ["WOMED", "Women's clinic & fertility Mexico"], ["EXQUISITO CAFE", "Colaboración registrada"],
-];
-const services = [
-  ["01", "Videos UGC", "Videos verticales con narrativa natural, demostración y un mensaje adaptado al objetivo de la marca.", "TikTok · Reels · Ads"],
-  ["02", "Stories estratégicas", "Historias breves para presentar productos, experiencias, novedades y llamados a la acción.", "Instagram Stories"],
-  ["03", "Collabs & eventos", "Colaboraciones con marcas, experiencias presenciales, eventos y locaciones de la CDMX.", "A cotizar"],
-  ["04", "Microinfluencer", "Contenido con voz propia y conexión con audiencias locales o de nicho, según la campaña.", "Alcance de comunidad"],
-  ["05", "Trending videos", "Piezas inspiradas en tendencias relevantes, adaptadas a la personalidad de cada marca.", "Cultura social"],
-  ["06", "Voiceover", "Locución y narración para dar claridad, ritmo y personalidad a piezas audiovisuales.", "Voz para tu historia"],
-];
-const prices = [
-  {
-    name: "STORY Pack",
-    price: "$2,000",
-    suffix: "MXN",
-    note: "Paquete mensual",
-    detail: "Cinco historias para presentar un producto local, negocio o marca, con una publicación por semana durante el mes. La sexta historia se incluye de regalo.",
-    featured: false,
-    badge: "",
-    features: [
-      "5 historias durante el mes (1 por semana)",
-      "6.ª publicación de historias sin costo",
-      "Contenido sobre producto local, negocio o marca",
-      "Calendario de publicación acordado previamente",
-    ],
-  },
-  {
-    name: "Pack VB Premium",
-    price: "$2,500",
-    suffix: "MXN",
-    note: "Video + stories",
-    detail: "Una pieza de video para comunicar una experiencia o producto, acompañada de historias y una mención promocional.",
-    featured: false,
-    badge: "",
-    features: [
-      "1 video de experiencia o producto",
-      "4 historias para acompañar la campaña",
-      "Mención del cupón promocional Promo VB",
-      "El valor y las condiciones del descuento se acuerdan con la marca; para aplicarlo, el cliente menciona o presenta el cupón",
-    ],
-  },
-  {
-    name: "Pack Voiceover",
-    price: "$500–$3,000",
-    suffix: "MXN",
-    note: "Locución a medida",
-    detail: "Audio de locución estilo podcast para el marketing de un negocio, marca o producto. El alcance, la duración y el contenido específico se definen previamente con el cliente.",
-    featured: false,
-    badge: "",
-    features: [
-      "Locución en formato de audio con estilo podcast",
-      "Pensado para comunicar un negocio, marca o producto",
-      "Alcance, duración y contenido acordados antes de producir",
-      "Precio final según los requerimientos de la propuesta",
-    ],
-  },
-  {
-    name: "Pack Anual VB",
-    price: "$12,499",
-    suffix: "MXN / año",
-    note: "Suscripción anual",
-    detail: "Una presencia constante durante 12 meses. El precio corresponde al periodo anual completo, no a una mensualidad.",
-    featured: true,
-    badge: "MÁS VENDIDO",
-    features: [
-      "1 voiceover al mes · 12 durante el año",
-      "4 historias al mes · 48 durante el año",
-      "1 video al mes · 12 durante el año",
-      "Calendario y alcance coordinados previamente con la marca",
-    ],
-  },
-];
+
 const pillars = [["Autenticidad", "Una voz cercana y natural."], ["Conexión emocional", "Historias que se sienten humanas."], ["Comunidad", "Contenido que invita a conversar."], ["Confianza", "Claridad en el mensaje y el proceso."], ["Diversidad creativa", "Distintos formatos y escenarios."], ["Alcance", "Piezas pensadas para cada plataforma."]];
 function Eyebrow({ children }: { children: React.ReactNode }) { return <p className="eyebrow">{children}</p>; }
 function SectionHeading({ kicker, title, copy }: { kicker: string; title: React.ReactNode; copy?: string }) { return <div className="section-heading"><Eyebrow>{kicker}</Eyebrow><h2>{title}</h2>{copy && <p>{copy}</p>}</div>; }
