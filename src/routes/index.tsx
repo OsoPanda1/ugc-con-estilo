@@ -22,6 +22,7 @@ import p3 from "@/assets/p3.jpg.asset.json";
 import collaborationsImage from "@/assets/colaboraciones.png";
 import { cms, DEFAULT_SETTINGS, type PortfolioMedia, type SiteSettings } from "@/lib/cms-client";
 import { ValeriaBrand } from "@/components/ValeriaBrand";
+import { buildWhatsAppUrl, normalizeWhatsAppNumber } from "@/lib/whatsapp";
 import { BRANDS as brands, SERVICES as services, PRICING_PACKS as prices } from "@/lib/ugc-content";
 
 export const Route = createFileRoute("/")({
@@ -158,6 +159,7 @@ function Index() {
     reference: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [preparedBriefLink, setPreparedBriefLink] = useState("");
   const [reviews, setReviews] = useState<
     Array<{
       id: string;
@@ -194,21 +196,19 @@ function Index() {
   }));
   const allWorks = [...works, ...dynamicWorks];
   const shown = filter === "Todos" ? allWorks : allWorks.filter((work) => work.niche === filter);
-  const message =
-    "Hola Valeria. Soy " +
-    form.name +
-    ", de " +
-    form.brand +
-    ". Mi correo es " +
-    form.email +
-    ". Me interesa: " +
-    form.service +
-    ". Fecha estimada: " +
-    (form.date || "Por definir") +
-    ". Detalles: " +
-    (form.details || "Me gustaría conversar sobre la propuesta.") +
-    ". Enlaces de referencia: " +
-    (form.reference || "No compartidos");
+  const message = [
+    "Hola Valeria, me gustaría solicitar una propuesta de colaboración UGC.",
+    "Nombre: " + form.name.trim(),
+    "Marca/empresa: " + form.brand.trim(),
+    "Correo: " + form.email.trim(),
+    "Servicio de interés: " + form.service,
+    "Fecha estimada: " + (form.date || "Por definir"),
+    "Objetivo y detalles: " + (form.details.trim() || "Por conversar"),
+    "Referencias: " + (form.reference.trim() || "No compartidas"),
+  ].join("\n");
+  const contactPhone = normalizeWhatsAppNumber(cmsSettings.contact_whatsapp || WHATSAPP);
+  const directWhatsAppUrl = buildWhatsAppUrl(contactPhone) || "#contacto";
+  const preparedBriefUrl = buildWhatsAppUrl(contactPhone, message);
   const ready =
     form.name.trim() && form.brand.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email);
   useEffect(() => {
@@ -251,42 +251,50 @@ function Index() {
       );
       return;
     }
-    if (!reviewForm.consent || reviewForm.comment.trim().length < 20) {
+    if (!reviewForm.client_name.trim() || !reviewForm.consent || reviewForm.comment.trim().length < 20) {
       setReviewNotice(
-        "Confirma el permiso de publicación y escribe una opinión de al menos 20 caracteres.",
+        "Escribe tu nombre, confirma el permiso de publicación y redacta una opinión de al menos 20 caracteres.",
       );
       return;
     }
+
     setReviewBusy(true);
     setReviewNotice("");
-    const { error } = await cms.from("client_feedback").insert({
-      client_name: reviewForm.client_name.trim().slice(0, 80),
-      brand_name: reviewForm.brand_name.trim().slice(0, 100) || null,
-      role: reviewForm.role.trim().slice(0, 100) || null,
-      comment: reviewForm.comment.trim().slice(0, 1200),
-      rating: Math.min(5, Math.max(1, reviewForm.rating)),
-      consent_to_publish: reviewForm.consent,
-      approved: false,
-      published: false,
-    });
-    setReviewBusy(false);
-    if (error) {
+    try {
+      const { error } = await cms.from("client_feedback").insert({
+        client_name: reviewForm.client_name.trim().slice(0, 80),
+        brand_name: reviewForm.brand_name.trim().slice(0, 100) || null,
+        role: reviewForm.role.trim().slice(0, 100) || null,
+        comment: reviewForm.comment.trim().slice(0, 1200),
+        rating: Math.min(5, Math.max(1, reviewForm.rating)),
+        consent_to_publish: reviewForm.consent,
+        approved: false,
+        published: false,
+      });
+      if (error) {
+        setReviewNotice(
+          "No se pudo enviar la opinión. El sistema puede estar pendiente de configuración; inténtalo más tarde o contacta a Valeria.",
+        );
+        return;
+      }
+      setReviewForm({
+        client_name: "",
+        brand_name: "",
+        role: "",
+        comment: "",
+        rating: 5,
+        consent: false,
+      });
       setReviewNotice(
-        "No se pudo enviar la opinión. El sistema de opiniones puede estar pendiente de configuración; inténtalo más tarde o contacta a Valeria.",
+        "Opinión recibida. Se mostrará públicamente solo después de la revisión y aprobación de Valeria.",
       );
-      return;
+    } catch {
+      setReviewNotice(
+        "No se pudo enviar la opinión por un problema de conexión. No se publicó ningún comentario.",
+      );
+    } finally {
+      setReviewBusy(false);
     }
-    setReviewForm({
-      client_name: "",
-      brand_name: "",
-      role: "",
-      comment: "",
-      rating: 5,
-      consent: false,
-    });
-    setReviewNotice(
-      "Opinión recibida. Se mostrará públicamente solo después de la revisión y aprobación de Valeria.",
-    );
   }
 
   useEffect(() => {
@@ -1137,7 +1145,7 @@ function Index() {
               </p>
               <div className="contact-direct">
                 <a
-                  href={"https://wa.me/" + (cmsSettings.contact_whatsapp || WHATSAPP)}
+                  href={directWhatsAppUrl}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -1169,17 +1177,15 @@ function Index() {
               className="brief-form"
               onSubmit={(event) => {
                 event.preventDefault();
-                if (ready) {
-                  setSubmitted(true);
-                  window.open(
-                    "https://wa.me/" +
-                      (cmsSettings.contact_whatsapp || WHATSAPP) +
-                      "?text=" +
-                      encodeURIComponent(message),
-                    "_blank",
-                    "noopener,noreferrer",
-                  );
+                if (!ready) return;
+                if (!preparedBriefUrl) {
+                  setPreparedBriefLink("");
+                  setSubmitted(false);
+                  return;
                 }
+                setPreparedBriefLink(preparedBriefUrl);
+                setSubmitted(true);
+                window.open(preparedBriefUrl, "_blank", "noopener,noreferrer");
               }}
             >
               <div className="brief-form__head">
@@ -1271,10 +1277,12 @@ function Index() {
                 Enviar brief por WhatsApp <ArrowUpRight size={17} />
               </button>
               {submitted && (
-                <p className="form-feedback" role="status">
-                  Se abrió WhatsApp para que revises y envíes tu mensaje. La solicitud no se envía
-                  automáticamente.
-                </p>
+                <div className="form-feedback" role="status">
+                  <p>Brief preparado. Si WhatsApp no se abre automáticamente, utiliza el enlace siguiente. Revisa y envía el mensaje manualmente; el sitio no lo envía por ti.</p>
+                  {preparedBriefLink && (
+                    <a href={preparedBriefLink} target="_blank" rel="noreferrer">Abrir mensaje preparado en WhatsApp <ArrowUpRight size={14} /></a>
+                  )}
+                </div>
               )}
               <p className="form-privacy">
                 Tus datos se utilizan para responder esta solicitud. El formulario prepara un

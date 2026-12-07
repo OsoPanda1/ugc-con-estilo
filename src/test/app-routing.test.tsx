@@ -4,14 +4,25 @@ import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
 
-// Match routes without running loaders or rendering: loaders may need a server or
-// network the test run lacks, and jsdom never loads the stylesheets React waits on.
-describe("App routing", () => {
-  it("matches a page for / instead of falling back to not found", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+// Match routes without rendering pages or invoking network-dependent loaders.
+const requiredPaths = [
+  "/",
+  "/admin",
+  "/portafolio",
+  "/servicios",
+  "/tarifas",
+  "/marcas",
+  "/opiniones",
+  "/sobre-mi",
+  "/contacto",
+] as const;
 
-    const matches = router.matchRoutes("/");
+describe("App routing", () => {
+  it.each(requiredPaths)("matches the route %s instead of falling back to not found", (path) => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const matches = router.matchRoutes(path);
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+    expect(matches.some((match) => match.routeId === path)).toBe(true);
   });
 });
