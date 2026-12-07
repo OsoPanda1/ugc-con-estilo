@@ -41,26 +41,30 @@ function ContactPage() {
     if (brand) setForm((current) => ({ ...current, brand: brand.slice(0, 100) }));
   }, []);
 
-  const phone = (settings.contact_whatsapp || "525633440621").replace(/\D/g, "");
+  const phone = normalizeWhatsAppNumber(settings.contact_whatsapp || "525633440621");
+  const whatsappUrl = buildWhatsAppUrl(phone) || "/contacto";
   const email = settings.contact_email || "valeriabtru@gmail.com";
   const instagram = settings.instagram_url || "https://www.instagram.com/valeriabtru_oficial/";
 
   function submitBrief(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const message = [
-      "Hola Valeria, me gustaría solicitar una propuesta de colaboración UGC.",
-      "Nombre: " + form.name.trim(),
-      "Marca/empresa: " + form.brand.trim(),
-      "Correo: " + form.email.trim(),
-      "Servicio de interés: " + form.service,
-      "Fecha estimada: " + (form.date || "Por definir"),
-      "Objetivo y detalles: " + (form.objective.trim() || "Por conversar"),
-      "Referencias: " + (form.reference.trim() || "No compartidas"),
-    ].join("\n");
-    const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+    const url = buildCollaborationBriefUrl(phone, {
+      name: form.name,
+      brand: form.brand,
+      email: form.email,
+      service: form.service,
+      date: form.date,
+      details: form.objective,
+      reference: form.reference,
+    });
+    if (!url) {
+      setMessageUrl("");
+      setNotice("No se pudo preparar el enlace de WhatsApp. Comprueba el número de contacto configurado.");
+      return;
+    }
     setMessageUrl(url);
     setNotice(
-      "El brief está preparado. Revisa el mensaje en WhatsApp y envíalo manualmente; el sitio no lo envía por ti ni almacena el formulario.",
+      "Brief preparado. Si WhatsApp no se abre automáticamente, utiliza el enlace de abajo. Revisa el mensaje y envíalo manualmente; el sitio no lo envía por ti ni guarda el formulario.",
     );
     window.open(url, "_blank", "noopener,noreferrer");
   }
@@ -89,7 +93,7 @@ function ContactPage() {
               Una buena propuesta empieza por entender la necesidad de tu marca y el contexto de la
               campaña.
             </p>
-            <a href={"https://wa.me/" + phone} target="_blank" rel="noreferrer">
+            <a href={whatsappUrl} target="_blank" rel="noreferrer">
               <MessageCircle size={19} />
               <span>
                 <small>WHATSAPP</small>+{phone}
