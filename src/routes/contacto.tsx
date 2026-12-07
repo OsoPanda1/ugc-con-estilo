@@ -22,7 +22,7 @@ function ContactPage() {
     if (brand) setForm((current) => ({ ...current, brand: brand.slice(0, 100) }));
   }, []);
 
-  const phone = (settings.contact_whatsapp || "525633440621").replace(/\\D/g, "");
+  const phone = (settings.contact_whatsapp || "525633440621").replace(/\D/g, "");
   const email = settings.contact_email || "valeriabtru@gmail.com";
   const instagram = settings.instagram_url || "https://www.instagram.com/valeriabtru_oficial/";
 
@@ -37,7 +37,7 @@ function ContactPage() {
       "Fecha estimada: " + (form.date || "Por definir"),
       "Objetivo y detalles: " + (form.objective.trim() || "Por conversar"),
       "Referencias: " + (form.reference.trim() || "No compartidas"),
-    ].join("\\n");
+    ].join("\n");
     const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
     setMessageUrl(url);
     setNotice("El brief está preparado. Revisa el mensaje en WhatsApp y envíalo manualmente; el sitio no lo envía por ti ni almacena el formulario.");
