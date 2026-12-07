@@ -20,6 +20,12 @@ import p1 from "@/assets/p1.jpg.asset.json";
 import p2 from "@/assets/p2.jpg.asset.json";
 import p3 from "@/assets/p3.jpg.asset.json";
 import collaborationsImage from "@/assets/colaboraciones.png";
+import creatorMilestone from "@/assets/490293620_4851377208420946_9162258111814359330_n.jpg";
+import creatorPortrait from "@/assets/754307007_122093382585414264_5046662048824482160_n.jpg";
+import diningExperience from "@/assets/912123531_1558136059668445_6452452086758539328_n.jpg";
+import hairExperience from "@/assets/Screenshot_20261206171948.png";
+import lifestyleExperience from "@/assets/Screenshot_20261206172117.png";
+import brandBanner from "@/assets/Valeria Bautista_ Conexión que convierte.png";
 import { cms, DEFAULT_SETTINGS, type PortfolioMedia, type SiteSettings } from "@/lib/cms-client";
 import { ValeriaBrand } from "@/components/ValeriaBrand";
 import { buildWhatsAppUrl, normalizeWhatsAppNumber } from "@/lib/whatsapp";
@@ -73,25 +79,39 @@ type Work = {
 
 const works: Work[] = [
   {
-    img: portrait.url,
+    img: creatorPortrait,
     niche: "Belleza",
     format: "Retrato de creadora",
     title: "Belleza en primera persona",
-    note: "Retrato original de Valeria. Presenta a la creadora; no se atribuye a una campaña comercial ni a resultados de marca.",
+    note: "Retrato original de Valeria para presentar a la creadora y su estética visual; no representa un aval ni una campaña pagada.",
   },
   {
-    img: p2.url,
+    img: hairExperience,
+    niche: "Cuidado personal",
+    format: "Experiencia de belleza",
+    title: "Cuidado capilar y detalle",
+    note: "Muestra visual de una experiencia de cuidado capilar. No se atribuyen resultados específicos a una marca o producto.",
+  },
+  {
+    img: lifestyleExperience,
     niche: "Lifestyle",
-    format: "Muestra visual",
-    title: "Lifestyle y producto",
-    note: "Muestra visual de estilo. El contexto de marca, el objetivo y los entregables se añadirán cuando estén documentados y autorizados.",
+    format: "Contenido cotidiano",
+    title: "Un momento, una historia",
+    note: "Fotografía lifestyle para ilustrar narrativas cercanas. El contexto de campaña y los entregables se definen con cada marca.",
   },
   {
-    img: p3.url,
+    img: diningExperience,
     niche: "Experiencias",
-    format: "Muestra visual",
-    title: "Lugares y experiencias",
-    note: "Muestra visual para ilustrar el universo de contenido. No se presentan métricas ni resultados de campaña no verificados.",
+    format: "Experiencia gastronómica",
+    title: "Sabores que cuentan",
+    note: "Muestra visual de una experiencia gastronómica; su presencia no implica patrocinio ni aval del establecimiento.",
+  },
+  {
+    img: creatorMilestone,
+    niche: "Detrás de cámaras",
+    format: "Retrato personal",
+    title: "La persona detrás del contenido",
+    note: "Fotografía del recorrido personal de la creadora, no vinculada a una campaña comercial ni utilizada como testimonio de marca.",
   },
 ];
 
@@ -380,8 +400,8 @@ function Index() {
           <div className="hero__visual">
             <div className="hero__image-frame">
               <img
-                src={portrait.url}
-                alt="Retrato original de Valeria Bautista para su portafolio profesional UGC"
+                src={creatorPortrait}
+                alt="Retrato de Valeria Bautista para su portafolio profesional UGC"
                 fetchPriority="high"
                 decoding="async"
               />
@@ -427,8 +447,8 @@ function Index() {
           aria-label="Identidad visual de Valeria Bautista"
         >
           <img
-            src={p1.url}
-            alt="Composición original de marca Valeria Bautista: UGC Creator y estratega de contenido en CDMX"
+            src={brandBanner}
+            alt="Identidad visual Valeria Bautista: creadora UGC, estrategia de contenido y servicios para marcas"
             loading="lazy"
             decoding="async"
           />
@@ -595,8 +615,8 @@ function Index() {
             </figure>
             <figure className="editorial-showcase__tile editorial-showcase__tile--lifestyle">
               <img
-                src={p2.url}
-                alt="Muestra visual de lifestyle dentro del portafolio UGC"
+                src={lifestyleExperience}
+                alt="Fotografía lifestyle de Valeria Bautista en un momento cotidiano"
                 loading="lazy"
                 decoding="async"
               />
@@ -607,8 +627,8 @@ function Index() {
             </figure>
             <figure className="editorial-showcase__tile editorial-showcase__tile--experience">
               <img
-                src={p3.url}
-                alt="Muestra visual de lugares y experiencias para narrativas de marca"
+                src={diningExperience}
+                alt="Experiencia gastronómica visual para narrativas UGC de lugares y restaurantes"
                 loading="lazy"
                 decoding="async"
               />
@@ -695,8 +715,8 @@ function Index() {
               </figure>
               <figure className="social-showcase__visual social-showcase__visual--lifestyle">
                 <img
-                  src={p2.url}
-                  alt="Muestra visual de estilo lifestyle"
+                  src={lifestyleExperience}
+                  alt="Muestra visual de estilo lifestyle de Valeria Bautista"
                   loading="lazy"
                   decoding="async"
                 />
@@ -704,8 +724,8 @@ function Index() {
               </figure>
               <figure className="social-showcase__visual social-showcase__visual--experience">
                 <img
-                  src={p3.url}
-                  alt="Muestra visual de experiencias y lugares"
+                  src={diningExperience}
+                  alt="Muestra visual de experiencia gastronómica y lugares"
                   loading="lazy"
                   decoding="async"
                 />
