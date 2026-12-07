@@ -1,12 +1,45 @@
 import { createClient } from "@supabase/supabase-js";
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+const rawUrl = typeof import.meta.env.VITE_SUPABASE_URL === "string"
+  ? import.meta.env.VITE_SUPABASE_URL.trim()
+  : "";
+const anonKey = typeof import.meta.env.VITE_SUPABASE_ANON_KEY === "string"
+  ? import.meta.env.VITE_SUPABASE_ANON_KEY.trim()
+  : "";
 
-export const cmsConfigured = Boolean(url && anonKey);
-export const cms = cmsConfigured ? createClient(url!, anonKey!, {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
-}) : null;
+function normalizeSupabaseUrl(value: string): string | null {
+  if (!value) return null;
+  try {
+    const parsed = new URL(value);
+    const isLocalhost = ["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname);
+    const protocolAllowed = parsed.protocol === "https:" || (isLocalhost && parsed.protocol === "http:");
+    if (!protocolAllowed || parsed.username || parsed.password || parsed.search || parsed.hash) return null;
+    if (parsed.pathname !== "/" && parsed.pathname !== "") return null;
+    return parsed.origin;
+  } catch {
+    return null;
+  }
+}
+
+export const SUPABASE_URL = normalizeSupabaseUrl(rawUrl);
+export const cmsConfigured = Boolean(SUPABASE_URL && anonKey && anonKey !== "undefined" && anonKey !== "null");
+export const CMS_CONFIGURATION_MESSAGE = !rawUrl || !anonKey
+  ? "Faltan VITE_SUPABASE_URL o VITE_SUPABASE_ANON_KEY. Configura ambas variables públicas en el entorno de despliegue."
+  : !SUPABASE_URL
+    ? "VITE_SUPABASE_URL no es una URL Supabase válida. Usa HTTPS en producción o localhost para desarrollo."
+    : !cmsConfigured
+      ? "La configuración pública de Supabase no es válida."
+      : "";
+
+export const cms = cmsConfigured && SUPABASE_URL
+  ? createClient(SUPABASE_URL, anonKey, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+      },
+    })
+  : null;
 
 export const OWNER_EMAIL = "valeriabtru@gmail.com";
 
