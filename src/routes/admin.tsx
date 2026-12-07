@@ -199,7 +199,8 @@ function AdminPage() {
       return;
     }
     const objectKey = getPublicStorageObjectKey(item.media_url, "valeria-media");
-    let storageWarning = false;
+    const looksLikeOwnedStoragePath = item.media_url.includes("/storage/v1/object/public/valeria-media/");
+    let storageWarning = looksLikeOwnedStoragePath && !objectKey;
     if (objectKey) {
       try {
         const { error: storageError } = await cms.storage.from("valeria-media").remove([objectKey]);
