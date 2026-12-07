@@ -2322,3 +2322,38 @@ body { font-size: 15px; }
   .ugc-gallery-card__media img, .price-card, .price-card__cta { transition: none !important; }
   .ugc-gallery-card:hover, .ugc-service-card:hover, .ugc-brand-card:hover, .ugc-feedback-card:hover, .ugc-values-grid article:hover { transform: none; }
 }
+
+
+/* Double animated separators also carry through on the homepage sections. */
+.section-pad:not(.contact-section)::after,
+.pillars-section::after,
+.process-section::after,
+.manifesto::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 4px;
+  left: max(24px, calc((100% - 1200px) / 2));
+  right: max(24px, calc((100% - 1200px) / 2));
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #f4d6a0, #ff4fa3, #9a65ff, #62f4ff, transparent);
+  background-size: 230% 100%;
+  animation: vb-metal-sweep 11s linear infinite reverse;
+  opacity: .28;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .section-pad:not(.contact-section)::after,
+  .pillars-section::after,
+  .process-section::after,
+  .manifesto::after {
+    left: 18px;
+    right: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-pad:not(.contact-section)::after,
+  .pillars-section::after,
+  .process-section::after,
+  .manifesto::after { animation: none !important; }
+}
